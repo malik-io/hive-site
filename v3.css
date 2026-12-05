@@ -24,9 +24,9 @@ nav a.cta:hover{background:#b93215;color:#fff}
 a{color:var(--blue)}
 ::selection{background:rgba(233,168,32,.4)}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.hero-v2{padding:56px 0 30px;max-width:1080px}
+.hero-v2{padding:40px 0 26px;max-width:1080px}
 .hero-v2 h1{font-size:clamp(2.6rem,7.2vw,5.2rem);line-height:.98;letter-spacing:-.01em;margin:.35em 0 .3em;
-  color:var(--ink);text-shadow:0 2px 0 rgba(214,60,30,.55),0 5px 0 rgba(11,78,162,.28)}
+  color:var(--ink);text-shadow:0 1px 0 rgba(255,253,246,.5),0 3px 0 rgba(28,26,21,.12)}
 .hero-v2 .lede{font-size:1.28rem;max-width:34em}
 .plainline{border-left:4px solid var(--cad);padding:.4em 0 .4em 1em;max-width:40em;color:var(--ink)}
 .label-cta{display:inline-block;background:var(--card);border:2px solid var(--ink);color:var(--ink);
@@ -209,7 +209,7 @@ details.lvl p{margin:.6em 0}
    Every page carries the same labeled Sponsor sections as the Journal. */
 .page-head{padding:52px 0 6px;max-width:1080px}
 .page-head h1{font-size:clamp(2.2rem,5.6vw,3.9rem);line-height:1.02;letter-spacing:-.01em;margin:.3em 0 .35em;color:var(--ink);
-  text-shadow:0 2px 0 rgba(214,60,30,.45),0 4px 0 rgba(11,78,162,.22)}
+  text-shadow:0 1px 0 rgba(255,253,246,.5),0 3px 0 rgba(28,26,21,.12)}
 .page-head .lede{font-size:1.22rem;max-width:36em}
 .go-link{display:inline-block;margin-top:10px;font-family:ui-monospace,Menlo,monospace;font-size:.82rem;font-weight:700;
   letter-spacing:.07em;color:var(--blue);text-decoration:none;border-bottom:2px solid var(--cad);padding-bottom:2px}
@@ -225,3 +225,62 @@ details.lvl p{margin:.6em 0}
 main>section.blk:first-of-type{margin-top:36px}
 .crumb{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .crumb a{color:var(--blue)}
+
+/* ——— Aria Pass 02 repairs (Dec 4, 2026): typography, mobile nav, hero, waitlist ———
+   Her verdict: "Keep the personality. Lose the bureaucracy. Show the magic."
+   The mechanically distressed chromatic offset on headlines is replaced by a
+   letterpress bite plus a fine paper-grain texture inside the glyphs. */
+/* ——— Headline material texture: paper grain in the glyphs, not a RGB-split shadow ——— */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .hero-v2 h1,.page-head h1{
+    background-image:radial-gradient(rgba(246,240,226,.20) 1px,transparent 1.3px),linear-gradient(var(--ink),var(--ink));
+    background-size:4px 4px,100% 100%;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent}
+}
+/* ——— Hero: the apparatus enters the first viewport ———
+   Desktop: copy and cabinet side by side, so the photograph is substantially
+   visible at 1440×900 without scrolling. Mobile: one column, tightened. */
+@media (min-width:900px){
+  .hero-v2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:30px;align-items:start}
+  .hero-v2 figure.hero-fig{margin-top:6px}
+}
+.hero-v2 .supporting{font-size:1.05rem;max-width:32em;margin:.55em 0 0}
+.hero-v2 .signature{font-family:ui-monospace,Menlo,monospace;font-size:.86rem;letter-spacing:.04em;color:var(--ink);margin-top:18px}
+.hero-v2 .cta-row{margin-top:20px}
+/* ——— Waitlist: the department treatment ———
+   "DEPARTMENT OF FUTURE ACQUAINTANCES" is a small editorial label (FORM 001),
+   never a headline competing with the page. */
+.dept-stamp{display:inline-block;border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);
+  background:var(--card);color:var(--ink);font-family:ui-monospace,Menlo,monospace;
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;padding:6px 11px;transform:rotate(-1deg)}
+.form-frame{width:100%;border:1px solid var(--line);background:var(--card);display:block}
+/* ——— Legacy pages brought into the system (Journal index, Pulse): palette alignment ———
+   These pages keep their own structure; v3.css gives them the shared paper
+   palette, header and type voice. Amber-on-dark accents are re-set for paper. */
+.eyebrow,article span{color:var(--verm)}
+.pulse-num{color:var(--blue)}
+table.pulse-table{background:var(--card)}
+table.pulse-table th{color:var(--muted)}
+table.pulse-table td{color:var(--ink)}
+/* ——— Compact mobile navigation ———
+   One slim bar: brand + Hold on the first row, a single scrollable nav row
+   under it. The header takes ~100px, not ~300px, of the first viewport. */
+@media (max-width:680px){
+  header{top:6px;margin-top:6px;padding:10px 12px;gap:8px;border-radius:12px}
+  header,main,footer{padding-left:14px;padding-right:14px}
+  main{padding-top:14px}
+  footer{padding-top:18px;padding-bottom:18px}
+  .brand{font-size:.84rem;letter-spacing:.08em}
+  nav{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:2px;padding-bottom:2px}
+  nav a{padding:5px 9px;font-size:.86rem;white-space:nowrap}
+  .hold-btn{margin-left:auto;padding:5px 9px;font-size:.66rem;box-shadow:1.5px 1.5px 0 var(--ink)}
+  .hero-v2{padding:18px 0 14px}
+  .hero-v2 h1{margin:.25em 0 .25em}
+  .hero-v2 .lede{font-size:1.14rem}
+  .hero-v2 .cta-row{margin-top:14px}
+  .hero-v2 .signature{margin-top:12px}
+  figure.hero-fig{margin-top:20px}
+  .page-head{padding:26px 0 4px}
+  section{padding:26px 0}
+}
