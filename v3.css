@@ -289,3 +289,45 @@ table.pulse-table td{color:var(--ink)}
   .page-head{padding:26px 0 4px}
   section{padding:26px 0}
 }
+
+/* ——— Aria Pass 04 repairs (Dec 4, 2026): nav wrapping, headline ink, fold, form position ———
+   Targeted repairs only, per her instruction — no cosmetic churn beyond them. */
+/* 2 · Headline contrast: near-black ink; the grain speckles darken, they never dissolve.
+   Measured contrast of the glyph colour against the paper: see the Pass 04 record. */
+.hero-v2 h1,.page-head h1{color:#14110a}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .hero-v2 h1,.page-head h1{
+    background-image:radial-gradient(rgba(246,240,226,.07) 1px,transparent 1.3px),linear-gradient(#14110a,#14110a);
+    background-size:4px 4px,100% 100%;
+    text-shadow:none}
+}
+/* 3 · Desktop fold: both primary actions fully inside the first viewport at 1440×900.
+   The header stays on one row (no wrapped nav inflating it), the headline fits
+   its column in two lines, and the two actions sit side by side. */
+@media (min-width:681px){
+  header{gap:10px}
+  nav{gap:2px}
+  nav a{padding:6px 8px}
+  .hold-btn{padding:7px 9px}
+  .hero-v2{padding:26px 0 20px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+  .hero-v2 h1{font-size:clamp(2.6rem,5vw,3.3rem)}
+  .hero-v2 .lede{font-size:1.14rem}
+  .hero-v2 .cta-row{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+  .hero-v2 .label-cta{max-width:320px;padding:11px 16px}
+  .hero-v2 .label-cta strong{font-size:1.12rem}
+  .hero-v2 .btn-quiet{margin-left:0}
+  .hero-v2 .signature{margin-top:14px}
+}
+/* 5 · Waitlist: a slim head and a shorter run-up, so Form 001 opens in the first viewport */
+.page-head.slim{padding-top:30px}
+#join{margin-top:26px;padding-top:30px}
+/* 1 · Mobile nav: intentional wrapping — every link visible, nothing clipped at the edge */
+@media (max-width:680px){
+  nav{flex-wrap:wrap;overflow:visible;row-gap:4px}
+  nav a{white-space:normal}
+  /* the wrapped nav costs one row; the hero gives a little of it back so the
+     apparatus stays in the first viewport (Pass 03 fix, preserved) */
+  .hero-v2{padding-top:4px}
+  .hero-v2 .lede{margin:.25em 0 .35em}
+  figure.hero-fig{margin-top:6px}
+}
