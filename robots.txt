@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://malik-io.github.io/hive-site/sitemap.xml
+Sitemap: https://twilighthive.buzz/sitemap.xml
