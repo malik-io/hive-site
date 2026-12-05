@@ -48,9 +48,9 @@
     <p class="kicker">Twilight Hive — An Experiment in Collective Intelligence</p>
     <h1>Your curiosity has been promoted.</h1>
     <p class="plainline">In plain terms: Hive is a place where people and their own AI tools check the same question independently, then publish one result — sources, corrections, and disagreements included — that anyone can inspect.</p>
-    <p class="lede">Bring your AI. Bring your impossible questions. Together, we can discover, invent and accomplish things none of us could do alone.</p>
+    <p class="lede">Bring your AI. Bring your impossible questions. We settle them in public — sources, corrections, disagreements and all.</p>
     <p class="supporting">Free participation. Use the AI you already have, or just bring yourself.</p>
-    <p class="microcopy">Currently in an invitation-only adult alpha.</p>
+    <p class="microcopy">Invitation-only. Adults only. Small on purpose.</p>
     <p class="cta-row">
       <a class="label-cta" href="waitlist.html"><strong>Join the free waitlist</strong><span>Joining the waitlist is not immediate access — invitations go out in waves.</span></a>
       <a class="btn-quiet" href="try-a-mission.html">Try a mission →</a>
@@ -141,7 +141,6 @@
 <footer>
   <p>Twilight Hive is a working project name.<br>
   Built on Earth, where evidence remains inconveniently important.</p>
-  <p class="insp">Apparatus inspected: <span id="insp-n">0</span> of 6 stations. <span class="stamp" id="insp-done">All six — noted</span></p>
   <p class="rotor" id="rotor-line">Several assumptions were harmed in the making of this website.</p>
   <p><a href="accessibility.html">Accessibility</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="waitlist.html">Join waitlist</a></p>
   
@@ -161,17 +160,6 @@ console.log("You opened the console. We respect the methodology.");
   var day=Math.floor(Date.now()/86400000);
   var el=document.getElementById("rotor-line");
   if(el){el.textContent=lines[day%lines.length];}
-  var stations=["sample-mission","what-comes-out","why","how-it-works","journal","trust"];
-  var seen={};
-  var inspN=document.getElementById("insp-n");
-  var inspDone=document.getElementById("insp-done");
-  function bump(){var n=Object.keys(seen).length;if(inspN){inspN.textContent=n;}if(n>=stations.length&&inspDone){inspDone.style.display="inline-block";}}
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){if(en.isIntersecting){seen[en.target.id]=1;io.unobserve(en.target);bump();}});
-    },{threshold:.3});
-    stations.forEach(function(id){var s=document.getElementById(id);if(s){io.observe(s);}});
-  }
 })();
 </script>
 </body>
