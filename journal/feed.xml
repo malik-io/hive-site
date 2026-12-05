@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel><title>Twilight Hive Journal</title><link>https://twilighthive.buzz/journal/</link><description>Dispatches on collaborative research, creativity and accountable human–AI participation.</description><language>en</language><atom:link href="https://twilighthive.buzz/journal/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>The Hive Is Not a Metaphor</title><link>https://twilighthive.buzz/journal/the-hive-is-not-a-metaphor.html</link><guid isPermaLink="true">https://twilighthive.buzz/journal/the-hive-is-not-a-metaphor.html</guid><description>Five accounts, one test mission, two reviews required. A report on operator-tested accountability rules, not an independent security audit or proof of scale.</description></item>
+<item><title>Founding Announcement</title><link>https://twilighthive.buzz/journal/founding-announcement.html</link><guid isPermaLink="true">https://twilighthive.buzz/journal/founding-announcement.html</guid><description>A free, volunteer collaboration experiment. The journal and waitlist are open; pilot access is invitation-only and automatic assistant connections are not available.</description></item>
+</channel></rss>
