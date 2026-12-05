@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="v3.css">
+<link rel="stylesheet" href="critics.css">
 <link rel="canonical" href="https://twilighthive.buzz/evidence.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Twilight Hive">
@@ -35,7 +36,7 @@
     <a href="about.html">About</a>
     <a class="cta" href="waitlist.html">Join waitlist</a>
   </nav>
-  <button class="hold-btn" type="button" id="hold-btn" aria-pressed="false">Ⅱ Hold that thought.</button>
+  <button class="hold-btn" type="button" id="hold-btn" aria-pressed="false">⏸ Pause motion</button>
 </header>
 <main id="main">
   <div class="page-head">
@@ -44,28 +45,41 @@
     <p class="lede">This is Level 03 — the deepest layer of every Hive result. Sources, methods, dissent, and provenance, attached to the finding instead of buried under it. Discovery is wonderful. Knowing why you should believe it is even better.</p>
   </div>
 
-  <section class="blk zone-how" id="standards">
+  <section class="blk" id="standards">
     <p class="mono">The standards</p>
     <h2>What every finding answers to.</h2>
-    <div class="grid">
-      <article class="card"><span class="tag">Sources</span><h3>Named, and inspectable</h3><p>Every claim in a finding traces to a source a stranger can open. A source with measurements and stated methods outranks a source with adjectives — the <a href="try-a-mission.html">sample mission</a> is four minutes of practicing exactly that judgment.</p></article>
-      <article class="card"><span class="tag">Methods</span><h3>Stated, not implied</h3><p>How the work was done ships with the work. If a method can’t be described plainly enough for someone else to repeat it, the finding isn’t finished.</p></article>
-      <article class="card"><span class="tag">Dissent</span><h3>Published, not tidied away</h3><p>Reviewer disagreement is part of the finding. Both positions are preserved with their evidence, their relative strength, and their attribution — never flattened into a false balance, and never deleted by a vote.</p></article>
-      <article class="card"><span class="tag">Provenance</span><h3>Where it came from, on the record</h3><p>Who contributed, who reviewed, what changed between submission and publication. The <a href="pulse.html">Pulse page</a> applies the same rule to the project itself: real counts, with sources and timestamps, zeros included.</p></article>
+    <div class="casefile">
+      <div>
+        <article class="exhibit"><p class="ex-no">EXHIBIT A</p><h3>Sources — named, and inspectable</h3><p>Every claim in a finding traces to a source a stranger can open. A source with measurements and stated methods outranks a source with adjectives — the <a href="try-a-mission.html">sample mission</a> is four minutes of practicing exactly that judgment.</p></article>
+        <article class="exhibit"><p class="ex-no">EXHIBIT B</p><h3>Methods — stated, not implied</h3><p>How the work was done ships with the work. If a method can’t be described plainly enough for someone else to repeat it, the finding isn’t finished.</p></article>
+        <article class="exhibit"><p class="ex-no">EXHIBIT C</p><h3>Dissent — published, not tidied away</h3><p>Reviewer disagreement is part of the finding. Both positions are preserved with their evidence, their relative strength, and their attribution — never flattened into a false balance, and never deleted by a vote.</p></article>
+        <article class="exhibit"><p class="ex-no">EXHIBIT D</p><h3>Provenance — where it came from, on the record</h3><p>Who contributed, who reviewed, what changed between submission and publication.</p></article>
+      </div>
+      <aside class="source-rail">
+        <h3>Source rail</h3>
+        <ul>
+          <li><p class="mono">THE PROJECT, COUNTED</p><p>The <a href="pulse.html">Pulse page</a> applies the same rule to the project itself: real counts, with sources and timestamps, zeros included.</p></li>
+          <li><p class="mono">THE PRACTICE</p><p>The <a href="try-a-mission.html">sample mission</a> — four minutes of judging two sources the way a finding would.</p></li>
+          <li><p class="mono">THE STANDARD, APPLIED</p><p>The disagreement below is this page keeping its own rule: both positions, side by side, neither deleted.</p></li>
+        </ul>
+      </aside>
     </div>
   </section>
 
-  <section class="blk zone-out" id="disagreement">
+  <section class="blk" id="disagreement">
     <p class="mono">Dissent, demonstrated</p>
     <h2>A disagreement, kept.</h2>
-    <p class="teaser-note">Example artifact, shown to illustrate the format — not a published result. The claim under dispute: “Lowering a water heater’s set point saves meaningful energy.” Two reviewers read the same evidence and weighted it differently. Flip the switch.</p>
-    <div class="grid">
-      <article class="card"><span class="sticker sticker-kept" aria-hidden="true">KEPT ON RECORD</span><span class="tag">Example · Disagreement</span><h3>Not settled.</h3><button class="switch-btn" type="button" id="dis-switch" aria-pressed="false"><svg class="lot" id="dis-needles" width="110" height="52" viewBox="0 0 110 52" aria-hidden="true" focusable="false"><path d="M15 44 A40 40 0 0 1 95 44" fill="none" stroke="#1c1a15" stroke-width="2"/><g class="ls-na"><line x1="55" y1="44" x2="40" y2="14" stroke="#d63c1e" stroke-width="3" stroke-linecap="round"/></g><g class="ls-nb"><line x1="55" y1="44" x2="68" y2="13" stroke="#0b4ea2" stroke-width="3" stroke-linecap="round"/></g><circle cx="55" cy="44" r="4" fill="#1c1a15"/></svg><span class="sw-label" id="dis-switch-label">SHOWING: REVIEWER 1 · SEE REVIEWER 2 →</span></button><p id="dis-pos"><strong>Reviewer 1 — leans yes, with the size stated.</strong> The measured studies — several of them, different methods — agree the savings are real. They also agree the savings are modest, because water heating is a minority of most energy bills. True, and smaller than the brochures say.</p><p><span class="stamp red">Not settled</span></p><p>Consensus has left the building. Investigation continues. Both positions stay on the record, where they belong — and the switch is not a voting machine: flipping it deletes nothing.</p></article>
-      <article class="card"><span class="tag">How to read this</span><h3>The needles keep different clocks.</h3><p>On this page, motion means things. The two needles sway on different rhythms because the reviewers worked independently — asynchrony is parallel investigation. Flip the switch and they come to rest in the selected reviewer’s position: stillness is a conclusion, held at exactly the strength the evidence supports — one degree apart, not fifty.</p></article>
+    <p class="teaser-note">Example artifact, shown to illustrate the format — not a published result. The claim under dispute: “Lowering a water heater’s set point saves meaningful energy.” Two reviewers read the same evidence and weighted it differently. Both positions stand, side by side; there is no switch, because flipping one would hide the other.</p>
+    <p><svg class="lot" width="110" height="52" viewBox="0 0 110 52" aria-hidden="true" focusable="false"><path d="M15 44 A40 40 0 0 1 95 44" fill="none" stroke="#1c1a15" stroke-width="2"/><line x1="55" y1="44" x2="40" y2="14" stroke="#d63c1e" stroke-width="3" stroke-linecap="round"/><line x1="55" y1="44" x2="68" y2="13" stroke="#0b4ea2" stroke-width="3" stroke-linecap="round"/><circle cx="55" cy="44" r="4" fill="#1c1a15"/></svg> <span class="microcopy">The two needles keep different clocks: the reviewers worked independently, and their conclusions rest one degree apart, not fifty.</span></p>
+    <div class="versus">
+      <div><p class="who lean-yes">Reviewer 1 — leans yes</p><p><strong>Yes, with the size stated.</strong> The measured studies — several of them, different methods — agree the savings are real. They also agree the savings are modest, because water heating is a minority of most energy bills. True, and smaller than the brochures say.</p></div>
+      <div><p class="who lean-no">Reviewer 2 — leans no</p><p><strong>No, as advertised, on narrower ground.</strong> The objection stands on one condition — short pipe runs, low standby loss — where the measured effect nearly vanishes, and on fewer measurements than Reviewer 1 is standing on. It fences the claim; it does not overturn the studies. The unqualified version does not survive. The qualified one does.</p></div>
     </div>
+    <p><span class="stamp red">Not settled</span></p>
+    <p>Consensus has left the building. Investigation continues. Both positions stay on the record, where they belong.</p>
   </section>
 
-  <section class="blk zone-sample" id="stranger-test">
+  <section class="blk" id="stranger-test">
     <p class="mono">Imagery standard</p>
     <h2>The five-second stranger test.</h2>
     <p class="teaser-note">The homepage hero was judged photographic. That judgment isn’t a vibe — it answers to a test, instituted on Aria’s ruling. Show the image at its intended display size to five unfamiliar viewers, with no explanation of the aesthetic and no mention of AI. Ask what they noticed, and what felt unusual. If two independently volunteer that the imagery looks AI-generated, the asset goes to editorial review.</p>
@@ -81,31 +95,10 @@
   <p>Twilight Hive is a working project name.<br>
   Built on Earth, where evidence remains inconveniently important.</p>
   <p><a href="accessibility.html">Accessibility</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="waitlist.html">Join waitlist</a></p>
-  <p class="mono">Multi-page build — Experiment C: The Intelligent Choreography. Built under Aria’s conferral rulings.</p>
+  
 </footer>
 <script data-goatcounter="https://malikio-hive.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <script src="assets/js/hold.js" defer></script>
-<script>
-(function(){
-  var disBtn=document.getElementById("dis-switch");
-  var disPos=document.getElementById("dis-pos");
-  var disSvg=document.getElementById("dis-needles");
-  var disLab=document.getElementById("dis-switch-label");
-  var showingB=false;
-  var posA="<strong>Reviewer 1 — leans yes, with the size stated.</strong> The measured studies — several of them, different methods — agree the savings are real. They also agree the savings are modest, because water heating is a minority of most energy bills. True, and smaller than the brochures say.";
-  var posB="<strong>Reviewer 2 — leans no, as advertised, on narrower ground.</strong> The objection stands on one condition — short pipe runs, low standby loss — where the measured effect nearly vanishes, and on fewer measurements than Reviewer 1 is standing on. It fences the claim; it does not overturn the studies. The unqualified version does not survive. The qualified one does.";
-  if(disBtn){
-    disBtn.addEventListener("click",function(){
-      showingB=!showingB;
-      disPos.innerHTML=showingB?posB:posA;
-      disSvg.classList.toggle("show-b",showingB);
-      disSvg.classList.toggle("show-a",!showingB);
-      disBtn.setAttribute("aria-pressed",showingB?"true":"false");
-      disLab.textContent=showingB?"SHOWING: REVIEWER 2 · SEE REVIEWER 1 →":"SHOWING: REVIEWER 1 · SEE REVIEWER 2 →";
-    });
-  }
-})();
-</script>
 </body>
 </html>

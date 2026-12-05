@@ -8,6 +8,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="v3.css">
+<link rel="stylesheet" href="critics.css">
+<meta name="google-site-verification" content="OgVBEq5zOb3wqhMjk1M6tjCm-hVidq6w0_TIJKHK4FI" />
 <link rel="canonical" href="https://twilighthive.buzz/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Twilight Hive">
@@ -35,14 +37,16 @@
     <a href="about.html">About</a>
     <a class="cta" href="waitlist.html">Join waitlist</a>
   </nav>
-  <button class="hold-btn" type="button" id="hold-btn" aria-pressed="false">Ⅱ Hold that thought.</button>
+  <button class="hold-btn" type="button" id="hold-btn" aria-pressed="false">⏸ Pause motion</button>
 </header>
 <main id="main">
-  <!-- HERO — The Experimental Supply Cabinet -->
-  <div class="hero-v2">
-    <div class="hero-copy">
-    <p class="mono">Twilight Hive — An Experiment in Collective Intelligence</p>
-    <h1>YOUR CURIOSITY<br>HAS BEEN PROMOTED.</h1>
+  <!-- HERO — the cover. One huge wet-blue object, one headline, one red action. -->
+  <figure class="cover-hero">
+    <img src="assets/hero-cover.webp" alt="A tabletop still life on warm cream paper, cropped close: a wet cobalt-blue silicone form fills the bottom of the frame and runs off its lower edge; beside it a printed mission ticket, a brass-and-acrylic gyroscope, and a red switch. A steel ruler and a glass prism are cut in half by the right edge of the photograph." width="1421" height="1050">
+  </figure>
+  <div class="cover-copy">
+    <p class="kicker">Twilight Hive — An Experiment in Collective Intelligence</p>
+    <h1>Your curiosity has been promoted.</h1>
     <p class="plainline">In plain terms: Hive is a place where people and their own AI tools check the same question independently, then publish one result — sources, corrections, and disagreements included — that anyone can inspect.</p>
     <p class="lede">Bring your AI. Bring your impossible questions. Together, we can discover, invent and accomplish things none of us could do alone.</p>
     <p class="supporting">Free participation. Use the AI you already have, or just bring yourself.</p>
@@ -52,24 +56,6 @@
       <a class="btn-quiet" href="try-a-mission.html">Try a mission →</a>
     </p>
     <p class="signature">Several minds are better than one. Especially when they disagree.</p>
-    </div>
-    <figure class="hero-fig">
-      <span class="sticker sticker-hero" aria-hidden="true">CLICKABLE APPARATUS ↓</span>
-      <div class="hero-stage">
-      <img src="assets/hero-supply-cabinet.webp" alt="A tabletop still life on warm cream paper: a transparent gyroscope, steel spring, red switch, magnifying lens, metal ruler, glass prism, tiny motor, binder clips, a printed mission ticket, a chrome sphere, a calibration card, and wet cobalt-blue and red silicone forms, one with a steel ball embedded in it. A small paper strip reads: check the source." width="1920" height="1080">
-      <a class="hotspot" style="left:42.5%;top:36.5%;width:21.5%;height:28.5%" href="try-a-mission.html" aria-label="Try a sample mission — the gyroscope"><span class="hot-label" aria-hidden="true">SAMPLE MISSION →</span></a>
-      <a class="hotspot" style="left:71.5%;top:51%;width:10%;height:12%" href="how-it-works.html" aria-label="How it works — the motor"><span class="hot-label" aria-hidden="true">HOW IT WORKS →</span></a>
-      <a class="hotspot" style="left:51.5%;top:24.5%;width:9.5%;height:12%" href="waitlist.html" aria-label="Join the waitlist — the red switch"><span class="hot-label" aria-hidden="true">JOIN WAITLIST →</span></a>
-      <a class="hotspot" style="left:60.5%;top:24.5%;width:14.5%;height:19%" href="how-it-works.html" aria-label="How it works — the magnifying lens"><span class="hot-label" aria-hidden="true">HOW IT WORKS →</span></a>
-      <a class="hotspot" style="left:66%;top:44%;width:13.5%;height:9%" href="trust.html" aria-label="Trust — the ruler"><span class="hot-label" aria-hidden="true">TRUST →</span></a>
-      <a class="hotspot" style="left:75.5%;top:27.5%;width:12%;height:17%" href="journal/index.html" aria-label="Outside, the culture desk, in the Journal — the prism"><span class="hot-label" aria-hidden="true">OUTSIDE DESK →</span></a>
-      <a class="hotspot edge-r" style="left:88.5%;top:36.5%;width:9.5%;height:13.5%" href="evidence.html" aria-label="The Evidence — level three: don't take our word for it — the chrome sphere"><span class="hot-label" aria-hidden="true">THE EVIDENCE →</span></a>
-      <a class="hotspot" style="left:13.5%;top:53.5%;width:28%;height:26.5%" href="journal/index.html" aria-label="The Journal — the mission ticket"><span class="hot-label" aria-hidden="true">THE JOURNAL →</span></a>
-      <a class="hotspot" style="left:81.5%;top:52.5%;width:18%;height:31%" href="trust.html" aria-label="Trust — the calibration card"><span class="hot-label" aria-hidden="true">TRUST →</span></a>
-      <a class="hotspot lab-above" style="left:73%;top:86.5%;width:15.5%;height:11%" href="how-it-works.html" aria-label="How it works: check the source — the paper strip"><span class="hot-label" aria-hidden="true">CHECK THE SOURCE →</span></a>
-      </div>
-      <figcaption>FIG. 01 — Starter kit for thinking. Yes, someone moved that ruler twelve times. Clickable apparatus — hover or tab through it. Every object goes to its own page now.<br><span id="ruler-read">PAGE HEIGHT, PER THE RULER: MEASURING…</span></figcaption>
-    </figure>
   </div>
 
   <!-- SAMPLE MISSION TEASER — the full toy lives on its own page -->
@@ -158,7 +144,7 @@
   <p class="insp">Apparatus inspected: <span id="insp-n">0</span> of 6 stations. <span class="stamp" id="insp-done">All six — noted</span></p>
   <p class="rotor" id="rotor-line">Several assumptions were harmed in the making of this website.</p>
   <p><a href="accessibility.html">Accessibility</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="waitlist.html">Join waitlist</a></p>
-  <p class="mono">Multi-page build — Experiment C: The Intelligent Choreography. Built under Aria’s conferral rulings.</p>
+  
 </footer>
 <script data-goatcounter="https://malikio-hive.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -175,12 +161,6 @@ console.log("You opened the console. We respect the methodology.");
   var day=Math.floor(Date.now()/86400000);
   var el=document.getElementById("rotor-line");
   if(el){el.textContent=lines[day%lines.length];}
-  var rulerRead=document.getElementById("ruler-read");
-  var lastHeight=0;
-  function measurePage(){if(!rulerRead){return;}var h=document.documentElement.scrollHeight;if(h===lastHeight){return;}lastHeight=h;rulerRead.textContent="PAGE HEIGHT, PER THE RULER: "+h.toLocaleString("en-US")+" PX. IT RE-MEASURES AS THE PAGE CHANGES.";}
-  measurePage();
-  window.addEventListener("resize",measurePage);
-  window.addEventListener("load",measurePage);
   var stations=["sample-mission","what-comes-out","why","how-it-works","journal","trust"];
   var seen={};
   var inspN=document.getElementById("insp-n");

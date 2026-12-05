@@ -10,7 +10,7 @@
   function setMotion(held) {
     document.body.classList.toggle('motion-held', held);
     holdBtn.setAttribute('aria-pressed', held ? 'true' : 'false');
-    holdBtn.textContent = held ? '▶ Release that thought.' : 'Ⅱ Hold that thought.';
+    holdBtn.textContent = held ? '▶ Resume motion' : '⏸ Pause motion';
     try { localStorage.setItem('hive-motion', held ? 'held' : 'free'); } catch (e) {}
   }
   var stored = null;

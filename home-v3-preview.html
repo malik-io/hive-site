@@ -223,7 +223,7 @@ details.lvl p{margin:.6em 0}
     <a href="journal/founding-announcement.html">About</a>
     <a class="cta" href="waitlist.html">Join Free</a>
   </nav>
-  <button class="hold-btn" type="button" id="hold-btn" aria-pressed="false">Ⅱ Hold that thought.</button>
+  <button class="hold-btn" type="button" id="hold-btn" aria-pressed="false">⏸ Pause motion</button>
 </header>
 <main>
   <!-- HERO — The Experimental Supply Cabinet -->
@@ -475,7 +475,7 @@ console.log("You opened the console. We respect the methodology.");
     document.body.classList.toggle("motion-held",held);
     if(holdBtn){
       holdBtn.setAttribute("aria-pressed",held?"true":"false");
-      holdBtn.textContent=held?"▶ Release that thought.":"Ⅱ Hold that thought.";
+      holdBtn.textContent=held?"▶ Release that thought.":"⏸ Pause motion";
     }
     try{localStorage.setItem("hive-motion",held?"held":"free");}catch(e){}
   }

@@ -1,0 +1,188 @@
+/* ============================================================
+   CRITICS.CSS — the Dec 5, 2026 rebuild layer.
+   Built to the three art-critic verdicts (ART-CRITIC-VERDICT-*.md):
+   deletion discipline, cream paper base, cobalt as one dramatic
+   interruption, red for actions/warnings only, one primary action
+   style, real display type. Loaded AFTER style.css + v3.css on the
+   rebuilt surfaces (home, Journal, Evidence, Mission, articles).
+
+   TYPE SYSTEM (self-hosted, $0, open licenses — see FONTS.md):
+   - Display:  "Libre Franklin" (variable, OFL) — wide American
+     grotesk with a recognizable silhouette; covers + headlines.
+   - Reading:  "Newsreader" (variable, OFL) — warm editorial serif;
+     Journal story text.
+   - Controls: quiet system sans (inherited UI stack).
+   - Mono:     ui-monospace — dates, measurements, source IDs ONLY.
+   ============================================================ */
+@font-face{
+  font-family:"Libre Franklin";
+  src:url("assets/fonts/librefranklin.woff2") format("woff2");
+  font-weight:100 900;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Newsreader";
+  src:url("assets/fonts/newsreader.woff2") format("woff2");
+  font-weight:200 900;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Newsreader";
+  src:url("assets/fonts/newsreader-italic.woff2") format("woff2");
+  font-weight:200 900;font-style:italic;font-display:swap;
+}
+/* Journal pages live one directory down */
+body.article{--fontpath:"../assets/fonts/"}
+
+:root{
+  --cream:#f6efdd;
+  --paper2:#fffdf4;
+  --cobalt:#0b4ea2;
+  --action:#d63c1e;
+  --display:"Libre Franklin","Archivo","Franklin Gothic Medium",system-ui,sans-serif;
+  --reading:"Newsreader",Georgia,"Times New Roman",serif;
+}
+
+/* ——— Base: cream paper, no dotted PDF-handmade texture ——— */
+body{background:var(--cream);background-image:none}
+main,footer{background:transparent}
+
+/* ——— Type: display face with a silhouette ——— */
+h1,h2,.brand{font-family:var(--display)}
+h1{font-weight:900;letter-spacing:-.015em}
+h2{font-weight:800;letter-spacing:-.01em}
+h2::after{background:var(--ink)} /* kill the gradient rule from style.css */
+.brand{font-weight:900;letter-spacing:.04em}
+.card h3,article h3{font-family:var(--display);font-weight:700}
+
+/* ——— Masthead: one line ——— */
+header{
+  display:flex;align-items:center;gap:20px;flex-wrap:nowrap;
+  background:var(--cream);border:none;border-bottom:2px solid var(--ink);
+  border-radius:0;box-shadow:none;padding:10px 4px;
+}
+header nav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+header nav::-webkit-scrollbar{display:none}
+header nav a{white-space:nowrap}
+.hold-btn{margin-left:auto;white-space:nowrap;font:inherit;font-size:.85rem;font-weight:600;
+  background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.hold-btn:hover{background:var(--ink);color:var(--cream)}
+
+/* ——— ONE primary action: the red button ——— */
+.label-cta,nav a.cta,button.do{
+  background:var(--action);color:#fff8ec;border:2px solid var(--ink);border-radius:0;
+  box-shadow:3px 3px 0 var(--ink);text-decoration:none;transform:none;
+  font-family:var(--display);
+}
+.label-cta{padding:12px 20px}
+.label-cta strong{display:inline;font-size:1.05rem;letter-spacing:.03em;color:#fff8ec}
+.label-cta span{display:block;font-family:inherit;font-size:.8rem;color:#ffe9d6;margin-top:2px}
+.label-cta:hover,button.do:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink);background:#b93215;color:#fff8ec}
+nav a.cta{padding:8px 14px;font-weight:800}
+button.do{padding:12px 22px;font-weight:800;cursor:pointer}
+.btn-quiet{border:none;background:none;border-radius:0;padding:12px 6px;margin-left:10px;
+  color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.go-link{font-family:var(--display);font-weight:700;color:var(--action);letter-spacing:.02em}
+
+/* ——— Zones: the school-supply closet is closed ——— */
+.zone-sample,.zone-out,.zone-why,.zone-how,.zone-journal,.zone-trust{
+  background-color:transparent;background-image:none;
+}
+section.blk::before{display:none}
+section.blk{border-top:2px solid var(--ink);border-radius:0;padding-left:0;padding-right:0}
+
+/* ——— Cards: flat, bordered, no gradient seams, no shadows ——— */
+.card,article,aside{background:var(--paper2);border:1.5px solid var(--ink);border-radius:0;box-shadow:none}
+.grid article::before,.grid .card::before{display:none}
+.card .tag{color:var(--action)}
+
+/* ——— HOMEPAGE COVER ——— */
+.cover-hero{margin:26px 0 0}
+.cover-hero img{width:100%;height:min(78vh,680px);object-fit:cover;object-position:50% 88%;display:block}
+.cover-copy{max-width:46em;padding:30px 0 4px}
+.cover-copy .kicker{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--ink)}
+.cover-copy h1{font-size:clamp(2.9rem,8vw,5.6rem);line-height:.96;margin:.18em 0 .25em;text-transform:uppercase}
+.cover-copy .plainline{border-left:5px solid var(--cobalt)}
+.cover-copy .lede{font-size:1.3rem;max-width:34em}
+.signature{font-family:var(--reading);font-style:italic;font-size:1.15rem}
+
+/* ——— JOURNAL: a magazine, not a benefits portal ——— */
+.cover-story{margin:30px 0 0}
+.cover-story img{width:100%;height:min(58vh,500px);object-fit:cover;display:block}
+.cover-story .cover-tag{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;letter-spacing:.1em;color:var(--muted);margin:18px 0 6px}
+.cover-story h2{font-size:clamp(2.2rem,5.4vw,3.8rem);line-height:1.02;margin:0 0 .3em}
+.cover-story h2 a{color:var(--ink);text-decoration:none}
+.cover-story h2 a:hover{color:var(--cobalt)}
+.cover-story .standfirst{font-family:var(--reading);font-size:1.3rem;line-height:1.45;max-width:38em}
+.story-list{margin-top:44px;border-top:2px solid var(--ink)}
+.story-row{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:20px 0;border-bottom:1.5px solid var(--ink);align-items:baseline}
+.story-row .when{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;letter-spacing:.06em;color:var(--muted)}
+.story-row h3{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0 0 .25em}
+.story-row h3 a{color:var(--ink);text-decoration:none}
+.story-row h3 a:hover{color:var(--cobalt)}
+.story-row p{font-family:var(--reading);font-size:1.08rem;margin:0;max-width:44em}
+
+/* ——— Journal articles read in the warm serif ——— */
+body.article main p,body.article main li{font-family:var(--reading);font-size:1.16rem;line-height:1.55}
+body.article main h1{font-family:var(--display);font-weight:900}
+body.article main h2,body.article main h3{font-family:var(--display)}
+
+/* ——— EVIDENCE: a case file, opened ——— */
+.casefile{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start;margin-top:8px}
+.exhibit{border-top:2px solid var(--ink);padding:18px 0 8px}
+.exhibit:first-child{border-top:none;padding-top:2px}
+.exhibit .ex-no{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;letter-spacing:.1em;color:var(--action)}
+.exhibit h3{font-family:var(--display);font-weight:800;margin:.2em 0 .35em}
+.source-rail{border-left:2px solid var(--ink);padding-left:20px}
+.source-rail h3{font-family:var(--display);font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:.05em}
+.source-rail ul{list-style:none;padding:0;margin:0}
+.source-rail li{border-top:1px solid var(--line);padding:10px 0}
+.source-rail .mono{color:var(--muted)}
+.versus{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);background:var(--paper2);margin-top:14px}
+.versus>div{padding:20px}
+.versus>div+div{border-left:2px solid var(--ink)}
+.versus .who{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.9rem}
+.versus .lean-yes{color:var(--cobalt)}
+.versus .lean-no{color:var(--action)}
+
+/* ——— MISSION: a workbench ——— */
+.bench fieldset{border:2px solid var(--ink);background:var(--paper2);border-radius:0;padding:20px;margin:18px 0}
+.bench legend{font-family:var(--display);font-weight:800;padding:0 10px;font-size:1.05rem}
+.bench .claim{background:var(--cream);border:1.5px solid var(--ink);border-radius:0}
+.bench .claim:hover{background:var(--paper2)}
+#sample-result{border:2px solid var(--ink);background:var(--paper2);border-radius:0}
+.sticker-verdict{
+  font-family:var(--display);font-weight:900;letter-spacing:.06em;color:var(--action);
+  border:3px solid var(--action);border-radius:4px;background:transparent;
+  padding:6px 14px;transform:rotate(-5deg);font-size:1rem;
+}
+
+/* ——— Footer: no build log, no ruling minutes ——— */
+footer{border-top:2px solid var(--ink)}
+
+/* ——— Small screens: compose, don't shrink a museum map ——— */
+@media (max-width:760px){
+  .casefile{grid-template-columns:1fr}
+  .source-rail{border-left:none;border-top:2px solid var(--ink);padding-left:0;padding-top:16px}
+  .versus{grid-template-columns:1fr}
+  .versus>div+div{border-left:none;border-top:2px solid var(--ink)}
+  .cover-hero img{height:52vh;object-position:50% 92%}
+  .story-row{grid-template-columns:1fr;gap:4px}
+  header{gap:10px}
+  header nav a{padding:6px 8px;font-size:.92rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01s !important;transition-duration:.01s !important}
+}
+
+/* ——— Articles load style.css (dark tokens) without v3.css:
+       re-token them to the paper palette ——— */
+body.article{
+  --ink:#1c1a15;--muted:#5c564a;--paper:#fffdf4;--accent:#0b4ea2;--line:#a89e83;
+  color:#1c1a15;background:#f6efdd;
+}
+body.article header{background:#fffdf4;border:1.5px solid #1c1a15;border-radius:0;box-shadow:none;position:static}
+body.article .brand{color:#1c1a15}
+body.article nav a{color:#5c564a}
+body.article nav a:hover{color:#1c1a15;background:rgba(11,78,162,.08)}
+body.article .eyebrow{color:#d63c1e}
+body.article a{color:#0b4ea2}
+body.article .ad-frame{background:#fffdf4}
