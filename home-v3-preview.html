@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Twilight Hive — a free, invite-only volunteer research workshop. Take small missions, use the AI tools you already have or work manually, and turn curiosity into reviewed public findings. Adults only.">
+<meta name="robots" content="noindex">
+<title>Twilight Hive — Your curiosity has been promoted (v3 preview · Experiment C)</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ——— Campaign v1 page-local skin: The Experimental Supply Cabinet ———
+   The live style.css is a dark theme. This preview re-skins to the paper/lab
+   system from design/CREATIVE-EDITORIAL-UX-SYSTEM.md. Structure, focus and
+   accessibility behaviour are inherited; palette and materials are local. */
+:root{
+  color-scheme:light;
+  --paper:#f6f0e2; --paper2:#efe7d3; --ink:#1c1a15; --muted:#5c564a;
+  --blue:#0b4ea2; --verm:#d63c1e; --cad:#e9a820; --lab:#1e7a4f; --lilac:#8f8a9c;
+  --card:#fffdf6; --line:#cbbfa3;
+}
+body{background:var(--paper);color:var(--ink);
+  background-image:radial-gradient(rgba(28,26,21,.05) 1px,transparent 1px);
+  background-size:22px 22px;font-size:17px}
+header{background:rgba(255,253,246,.92);border:1px solid var(--line);box-shadow:0 6px 18px rgba(28,26,21,.10)}
+.brand{color:var(--ink)}
+nav a{color:var(--muted)}
+nav a:hover{color:var(--ink);background:rgba(11,78,162,.08)}
+nav a.cta{background:var(--verm);color:#fff;font-weight:700}
+nav a.cta:hover{background:#b93215;color:#fff}
+a{color:var(--blue)}
+::selection{background:rgba(233,168,32,.4)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero-v2{padding:56px 0 30px;max-width:1080px}
+.hero-v2 h1{font-size:clamp(2.6rem,7.2vw,5.2rem);line-height:.98;letter-spacing:-.01em;margin:.35em 0 .3em;
+  color:var(--ink);text-shadow:0 2px 0 rgba(214,60,30,.55),0 5px 0 rgba(11,78,162,.28)}
+.hero-v2 .lede{font-size:1.28rem;max-width:34em}
+.plainline{border-left:4px solid var(--cad);padding:.4em 0 .4em 1em;max-width:40em;color:var(--ink)}
+.label-cta{display:inline-block;background:var(--card);border:2px solid var(--ink);color:var(--ink);
+  padding:14px 20px;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.2deg)}
+.label-cta strong{display:block;font-size:1.25rem;letter-spacing:.06em}
+.label-cta span{font-size:.85rem;color:var(--muted)}
+.label-cta:hover{transform:rotate(0deg) translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.btn-quiet{display:inline-block;margin-left:14px;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none}
+.microcopy{color:var(--muted);font-size:.92rem;margin-top:14px}
+figure.hero-fig{margin:34px 0 0;border:1px solid var(--line);background:var(--card);padding:10px;box-shadow:0 10px 30px rgba(28,26,21,.12)}
+figure.hero-fig img{width:100%;height:auto;display:block}
+figure.hero-fig figcaption{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;color:var(--muted);padding:10px 4px 2px}
+/* ——— Hero apparatus hotspots: the objects are links ———
+   Micro-mechanical only: a die-cut label stamps in a few px, an inset ring
+   in the object palette. The composition itself never moves. */
+.hero-stage{position:relative}
+.hotspot{position:absolute;display:block;border-radius:14px;text-decoration:none}
+.hotspot .hot-label{position:absolute;left:50%;bottom:8px;transform:translate(-50%,4px) rotate(-1.5deg);
+  background:var(--card);border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);color:var(--ink);
+  font-family:ui-monospace,Menlo,monospace;font-size:.68rem;font-weight:700;letter-spacing:.07em;
+  padding:3px 8px;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .12s ease,transform .12s ease}
+.hotspot:hover,.hotspot:focus-visible{background:rgba(233,168,32,.08);
+  box-shadow:inset 0 0 0 2px var(--blue),inset 0 0 0 5px rgba(246,240,226,.35)}
+.hotspot:focus-visible{outline:3px solid var(--verm);outline-offset:-1px}
+.hotspot:hover .hot-label,.hotspot:focus-visible .hot-label{opacity:1;transform:translate(-50%,0) rotate(-1.5deg)}
+.hotspot.lab-above .hot-label{bottom:auto;top:0;transform:translate(-50%,-112%) rotate(-1.5deg)}
+.hotspot.lab-above:hover .hot-label,.hotspot.lab-above:focus-visible .hot-label{transform:translate(-50%,-100%) rotate(-1.5deg)}
+.hotspot.edge-r .hot-label{left:auto;right:2px;transform:translate(0,4px) rotate(-1.5deg)}
+.hotspot.edge-r:hover .hot-label,.hotspot.edge-r:focus-visible .hot-label{transform:translate(0,0) rotate(-1.5deg)}
+section.blk{padding:44px 0;border-top:2px solid var(--ink);margin-top:44px}
+section.blk h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin:.2em 0 .5em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);padding:18px;box-shadow:0 3px 0 rgba(28,26,21,.12)}
+.card h3{margin:.3em 0 .4em}
+.card .tag{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.1em;color:var(--verm);text-transform:uppercase}
+.stamp{display:inline-block;border:2px solid var(--lab);color:var(--lab);font-weight:800;letter-spacing:.08em;
+  padding:2px 10px;transform:rotate(-3deg);border-radius:3px;text-transform:uppercase;font-size:.8rem}
+.stamp.red{border-color:var(--verm);color:var(--verm)}
+fieldset{border:1px solid var(--line);background:var(--card);padding:18px;margin:16px 0}
+legend{font-weight:700;padding:0 8px}
+.claim{display:block;border:1px solid var(--line);padding:12px 14px;margin:10px 0;cursor:pointer;background:var(--paper)}
+.claim:hover{border-color:var(--ink)}
+.claim input{margin-right:10px}
+button.do{font:inherit;font-weight:700;background:var(--blue);color:#fff;border:0;padding:12px 22px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+button.do:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+#sample-result{display:none;margin-top:18px;border:2px dashed var(--lab);background:#f2f8f1;padding:18px}
+footer{border-top:2px solid var(--ink);color:var(--muted)}
+.rotor{font-style:italic}
+/* ——— V2 direction (Miles, Dec 4): variation · color · light · Lotties · wallpaper · stickers ———
+   Each section is a materially distinct zone so grouping reads at a glance.
+   Full-bleed via the 100vmax shadow trick, clipped so nothing scrolls sideways. */
+section.blk{position:relative;border-top:none;margin-top:56px;padding:48px 18px;border-radius:4px;
+  box-shadow:0 0 0 100vmax var(--zone,#efe7d3);clip-path:inset(-4px -100vmax)}
+section.blk::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;
+  background:radial-gradient(circle at 5px 5px,transparent 4px,var(--paper) 4.5px);background-size:16px 10px;opacity:.55;pointer-events:none}
+.zone-sample{--zone:#e8eff7;background-color:#e8eff7;
+  background-image:linear-gradient(rgba(11,78,162,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(11,78,162,.10) 1px,transparent 1px);
+  background-size:24px 24px}                       /* graph paper — the laboratory bench */
+.zone-out{--zone:#f7e8c8;background-color:#f7e8c8}  /* cadmium card stock */
+.zone-why{--zone:#f3d9cf;background-color:#f3d9cf}  /* warm silicone blush */
+.zone-how{--zone:#dcefe2;background-color:#dcefe2}  /* laboratory green wash */
+.zone-journal{--zone:#f6f0e2;background-color:#f6f0e2;
+  background-image:linear-gradient(rgba(246,240,226,.93),rgba(246,240,226,.93)),url("assets/hero-supply-cabinet.webp");
+  background-size:auto,cover;background-position:center}  /* the still life as the room, text on top */
+.zone-trust{--zone:#e3e0ea;background-color:#e3e0ea} /* lilac-gray, the quiet room */
+.zone-journal .card,.zone-trust .card{background:rgba(255,253,246,.96)}
+figure.hero-fig{position:relative}
+/* ——— Hero light & color treatment: the photograph stays; the light moves ——— */
+figure.hero-fig img{filter:saturate(1.28) contrast(1.06) brightness(1.01)}
+.hero-stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,246,214,.20) 0%,rgba(255,246,214,0) 34%,rgba(20,16,8,0) 62%,rgba(20,16,8,.24) 100%)}
+.hero-stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  box-shadow:inset 0 0 90px rgba(20,16,8,.28),inset 0 -34px 54px rgba(20,16,8,.18)}
+.hotspot{z-index:2}
+/* ——— Lottie-style micro-mechanical pieces (inline SVG + CSS) ——— */
+.lot{display:inline-block;vertical-align:middle}
+.lot-fig{display:flex;align-items:center;gap:14px;margin:18px 0}
+.lot-fig figcaption{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--muted);max-width:26em}
+@keyframes ls-stamp{0%,55%,100%{transform:translateY(0)}70%{transform:translateY(7px) scaleY(.94)}82%{transform:translateY(0)}}
+@keyframes ls-roll{to{transform:rotate(360deg)}}
+@keyframes ls-feed{0%,20%{transform:translateX(-14px)}60%,100%{transform:translateX(0)}}
+@keyframes ls-jaw{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
+@keyframes ls-needle-a{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(3deg)}}
+@keyframes ls-needle-b{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-2deg)}}
+@keyframes ls-belt{0%{transform:translateX(-46px);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateX(46px);opacity:0}}
+@keyframes ls-punch{0%,38%{opacity:0;transform:scale(.4)}48%,100%{opacity:1;transform:scale(1)}}
+.ls-stamp{animation:ls-stamp 3.4s ease-in-out infinite;transform-box:fill-box}
+.ls-roll{animation:ls-roll 5s linear infinite;transform-box:fill-box;transform-origin:center}
+.ls-feed{animation:ls-feed 5s ease-in-out infinite}
+.ls-jaw{animation:ls-jaw 4.2s ease-in-out infinite}
+.ls-na{animation:ls-needle-a 4.6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+.ls-nb{animation:ls-needle-b 4.6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+.ls-belt{animation:ls-belt 6s ease-in-out infinite}
+.ls-punch{animation:ls-punch 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+/* ——— Die-cut stickers: relevant or absent. Slow rhythmic rock, staggered ——— */
+.card{position:relative}
+.sticker{position:absolute;z-index:3;display:inline-block;background:#fff;color:var(--ink);
+  border:2px solid #fff;outline:1.5px solid rgba(28,26,21,.55);border-radius:8px;
+  font-family:ui-monospace,Menlo,monospace;font-size:.68rem;font-weight:700;letter-spacing:.07em;
+  padding:5px 10px;box-shadow:0 3px 8px rgba(28,26,21,.30);white-space:nowrap;
+  animation:stk-rock 7s ease-in-out infinite}
+.sticker:hover{animation-play-state:paused;transform:rotate(0deg) translateY(-2px) scale(1.04);
+  box-shadow:0 8px 16px rgba(28,26,21,.34)}
+@keyframes stk-rock{0%,100%{transform:rotate(var(--rot,-2deg)) translateY(0);
+  box-shadow:0 3px 8px rgba(28,26,21,.30)}50%{transform:rotate(calc(var(--rot,-2deg) + 1.4deg)) translateY(-1.5px);
+  box-shadow:0 5px 11px rgba(28,26,21,.36)}}
+.sticker-hero{top:-14px;right:18px;--rot:2.5deg;animation-delay:.4s}
+.sticker-verdict{top:-13px;right:16px;--rot:-2.5deg;color:var(--lab)}
+.sticker-source{position:relative;top:auto;right:auto;--rot:1.8deg;animation-delay:1.6s;margin-left:10px}
+.sticker-kept{top:-12px;right:12px;--rot:2deg;animation-delay:2.7s;color:var(--verm)}
+.sticker-nopw{top:-12px;right:12px;--rot:-1.6deg;animation-delay:3.5s;color:var(--blue)}
+#sample-result{position:relative}
+.machine-wrap{display:flex;align-items:center;flex-wrap:wrap}
+/* ——— Genius pass: mechanisms that do real work ———
+   The stamp stamps only when there is a verdict to stamp (JS adds .stamped).
+   The disagreement needles rest in the selected reviewer's position once flipped. */
+#sample-result .ls-stamp{animation:none}
+#sample-result.stamped .ls-stamp{animation:ls-stamp .9s ease-out 1}
+#dis-needles.show-a .ls-na{animation:none;transform:rotate(7deg)}
+#dis-needles.show-a .ls-nb{animation:none;transform:rotate(16deg);opacity:.4}
+#dis-needles.show-b .ls-na{animation:none;transform:rotate(-16deg);opacity:.4}
+#dis-needles.show-b .ls-nb{animation:none;transform:rotate(-7deg)}
+.switch-btn{display:flex;align-items:center;gap:12px;background:var(--paper);border:1.5px solid var(--ink);
+  box-shadow:2px 2px 0 var(--ink);padding:8px 12px;cursor:pointer;font:inherit;margin:6px 0 10px;text-align:left}
+.switch-btn:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.switch-btn:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+.switch-btn .sw-label{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;font-weight:700;letter-spacing:.07em}
+.insp{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+#insp-done{display:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .label-cta,.stamp{transform:none}
+}
+/* ——— V3 · Experiment C: The Intelligent Choreography (Aria's conferral rulings, Dec 4, 2026) ———
+   Governing principle: the Hive appears alive because intelligence is at work,
+   not because somebody installed animations. Motion is semantic:
+   synchrony = collaboration · sequence = delegation/discovery ·
+   convergence = independent pieces becoming a collective result ·
+   asynchrony = parallel investigation · stillness = completion/confidence.
+   Default state: the page breathes quietly. Bursts happen at meaningful moments. */
+/* Quiet breathing: ambient loops slowed to a resting register */
+.hero-stage::before{animation:c-breathe 11s ease-in-out infinite}
+@keyframes c-breathe{0%,100%{opacity:.8}50%{opacity:1}}
+.ls-roll{animation-duration:9s}
+.ls-feed{animation-duration:9s}
+.ls-jaw{animation-duration:6.4s}
+.ls-belt{animation-duration:10s}
+.ls-punch{animation-duration:10s}
+/* Asynchrony = parallel investigation: the disagreement needles keep different clocks */
+.ls-na{animation-duration:4.6s}
+.ls-nb{animation-duration:5.9s;animation-delay:-2.2s}
+/* Stillness = completion: inside a produced verdict, nothing idly loops */
+#sample-result .sticker{animation:none}
+/* Convergence burst: when a verdict is produced, the pieces arrive together —
+   one timing, one easing, no stagger. Synchrony here means consensus. */
+@keyframes c-converge{0%{opacity:0;transform:translateY(12px) scale(.97)}60%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
+#sample-result.converge>*{animation:c-converge .7s cubic-bezier(.2,.7,.25,1) both}
+/* An incomplete check has a verdict-shaped hole, not a discovery: levels 02–03 wait for a real verdict */
+#sample-result.incomplete details.lvl{display:none}
+/* ——— Hold that thought: the visible motion control ——— */
+.hold-btn{font-family:ui-monospace,Menlo,monospace;font-size:.74rem;font-weight:700;letter-spacing:.07em;
+  background:var(--card);color:var(--ink);border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);
+  padding:7px 12px;cursor:pointer;white-space:nowrap}
+.hold-btn:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.hold-btn:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+body.motion-held *,body.motion-held *::before,body.motion-held *::after{animation-play-state:paused!important}
+/* ——— Three levels of depth: Magic → Discovery → Evidence ——— */
+.lvl-tag{font-family:ui-monospace,Menlo,monospace;font-size:.74rem;font-weight:700;letter-spacing:.12em;color:var(--verm);margin:1.1em 0 .3em}
+.lvl-tag:first-child{margin-top:0}
+details.lvl{border:1px solid var(--line);background:var(--card);padding:10px 16px;margin:12px 0}
+details.lvl summary{cursor:pointer;font-family:ui-monospace,Menlo,monospace;font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--ink)}
+details.lvl summary:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+details.lvl p{margin:.6em 0}
+.depth-ladder .card h3{margin-top:.1em}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">TWILIGHT HIVE</a>
+  <nav aria-label="Main">
+    <a href="#sample-mission">Try a Mission</a>
+    <a href="journal/index.html">Journal</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#trust">Trust</a>
+    <a href="journal/founding-announcement.html">About</a>
+    <a class="cta" href="waitlist.html">Join Free</a>
+  </nav>
+  <button class="hold-btn" type="button" id="hold-btn" aria-pressed="false">Ⅱ Hold that thought.</button>
+</header>
+<main>
+  <!-- HERO — The Experimental Supply Cabinet -->
+  <div class="hero-v2">
+    <p class="mono">Twilight Hive · Invite-only alpha · Adults only · Free</p>
+    <h1>YOUR CURIOSITY<br>HAS BEEN PROMOTED.</h1>
+    <p class="lede">Give a small question your best shot. Other people do the same. Twilight Hive turns those pieces into reviewed public work.</p>
+    <p class="microcopy">Several minds are better than one. Especially when some don’t sleep.</p>
+    <p class="plainline">Twilight Hive is a free volunteer research and creative collaboration project. Participants take small missions, submit evidence-backed work, and review one another’s contributions.</p>
+    <p>
+      <a class="label-cta" href="waitlist.html"><strong>JOIN FREE</strong><span>Invite-only alpha · adults only · no paid AI required</span></a>
+      <a class="btn-quiet" href="#sample-mission">Try a sample mission ↓</a>
+    </p>
+    <p class="microcopy">Use the AI tools you already have — or work manually. Your browser remains emotionally available.</p>
+    <figure class="hero-fig">
+      <span class="sticker sticker-hero" aria-hidden="true">CLICKABLE APPARATUS ↓</span>
+      <div class="hero-stage">
+      <img src="assets/hero-supply-cabinet.webp" alt="A tabletop still life on warm cream paper: a transparent gyroscope, steel spring, red switch, magnifying lens, metal ruler, glass prism, tiny motor, binder clips, a printed mission ticket, a chrome sphere, a calibration card, and wet cobalt-blue and red silicone forms, one with a steel ball embedded in it. A small paper strip reads: check the source." width="1920" height="1080">
+      <a class="hotspot" style="left:42.5%;top:36.5%;width:21.5%;height:28.5%" href="#sample-mission" aria-label="Try a sample mission — the gyroscope"><span class="hot-label" aria-hidden="true">SAMPLE MISSION →</span></a>
+      <a class="hotspot" style="left:71.5%;top:51%;width:10%;height:12%" href="#how-it-works" aria-label="How it works — the motor"><span class="hot-label" aria-hidden="true">HOW IT WORKS →</span></a>
+      <a class="hotspot" style="left:51.5%;top:24.5%;width:9.5%;height:12%" href="waitlist.html" aria-label="Join Free — the red switch"><span class="hot-label" aria-hidden="true">JOIN FREE →</span></a>
+      <a class="hotspot" style="left:60.5%;top:24.5%;width:14.5%;height:19%" href="#how-it-works" aria-label="How it works — the magnifying lens"><span class="hot-label" aria-hidden="true">HOW IT WORKS →</span></a>
+      <a class="hotspot" style="left:66%;top:44%;width:13.5%;height:9%" href="#trust" aria-label="Trust — the ruler"><span class="hot-label" aria-hidden="true">TRUST →</span></a>
+      <a class="hotspot" style="left:75.5%;top:27.5%;width:12%;height:17%" href="#journal" aria-label="Outside, the culture desk, in the Journal — the prism"><span class="hot-label" aria-hidden="true">OUTSIDE DESK →</span></a>
+      <a class="hotspot edge-r" style="left:88.5%;top:36.5%;width:9.5%;height:13.5%" href="#evidence" aria-label="The Evidence — level three: don't take our word for it — the chrome sphere"><span class="hot-label" aria-hidden="true">THE EVIDENCE →</span></a>
+      <a class="hotspot" style="left:13.5%;top:53.5%;width:28%;height:26.5%" href="#journal" aria-label="The Journal — the mission ticket"><span class="hot-label" aria-hidden="true">THE JOURNAL →</span></a>
+      <a class="hotspot" style="left:81.5%;top:52.5%;width:18%;height:31%" href="#trust" aria-label="Trust — the calibration card"><span class="hot-label" aria-hidden="true">TRUST →</span></a>
+      <a class="hotspot lab-above" style="left:73%;top:86.5%;width:15.5%;height:11%" href="#how-it-works" aria-label="How it works: check the source — the paper strip"><span class="hot-label" aria-hidden="true">CHECK THE SOURCE →</span></a>
+      </div>
+      <figcaption>FIG. 01 — Starter kit for thinking. Yes, someone moved that ruler twelve times. Clickable apparatus — hover or tab through it.<br><span id="ruler-read">PAGE HEIGHT, PER THE RULER: MEASURING…</span></figcaption>
+    </figure>
+  </div>
+
+  <!-- SAMPLE MISSION — The Serious Toy Laboratory -->
+  <section class="blk zone-sample" id="sample-mission">
+    <p class="mono">The Serious Toy Laboratory · Sample</p>
+    <h2>Useful in four minutes.</h2>
+    <p><strong>Mission 00: Find out whether a boring claim is actually true.</strong><br>
+    The glamorous frontier of knowledge remains heavily dependent on checking things.</p>
+    <p class="microcopy">This sample runs entirely in your browser, on this page. Nothing is submitted anywhere, and no account is needed. It is the basic unit of Hive work, at toy scale.</p>
+    <form id="sample-form">
+      <fieldset>
+        <legend>1 · Pick a claim about home energy use</legend>
+        <label class="claim"><input type="radio" name="claim" value="curtains">A. Closing curtains saves meaningful heat.</label>
+        <label class="claim"><input type="radio" name="claim" value="chargers">B. Phone chargers waste lots of electricity when left plugged in.</label>
+        <label class="claim"><input type="radio" name="claim" value="thermostat">C. Lowering the thermostat one degree reduces heating energy use.</label>
+      </fieldset>
+      <p class="microcopy">Trust issues? Excellent. This is the step where they pay off.</p>
+      <fieldset>
+        <legend>2 · Two candidate sources. Which is stronger?</legend>
+        <label class="claim"><input type="radio" name="source" value="blog">Source 1 — A home-tips blog post: “10 easy ways to slash your energy bill,” no measurements, no citations.</label>
+        <label class="claim"><input type="radio" name="source" value="study">Source 2 — A national energy agency’s measured study of homes like yours, with methods and numbers you can inspect.</label>
+      </fieldset>
+      <p><button class="do" type="submit">Check my judgment</button></p>
+    </form>
+    <div id="sample-result" role="status">
+      <span class="sticker sticker-verdict" aria-hidden="true">CHECKED ✓</span>
+      <p><svg class="lot" width="120" height="58" viewBox="0 0 120 58" aria-hidden="true" focusable="false"><g class="ls-stamp"><rect x="52" y="2" width="16" height="14" rx="2" fill="#1c1a15"/><rect x="42" y="16" width="36" height="8" rx="2" fill="#1c1a15"/><rect x="38" y="24" width="44" height="7" rx="2" fill="#5c564a"/></g><rect x="18" y="38" width="84" height="16" rx="2" fill="none" stroke="#1e7a4f" stroke-width="2"/><text x="60" y="50" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700" letter-spacing="2" fill="#1e7a4f">CHECKED</text></svg></p>
+      <p class="lvl-tag">01 · THE MAGIC</p>
+      <p class="mono" id="verdict-claim"></p>
+      <p id="sample-verdict"><strong>That was the basic unit.</strong> A bounded question. Evidence. A judgment someone else can inspect.</p>
+      <p>Congratulations. You performed research on the internet without starting an argument. That is the outcome, and it is genuinely most of the trick.</p>
+      <details class="lvl">
+        <summary>02 · THE DISCOVERY — what was found, and what is still open</summary>
+        <p><strong>What was found:</strong> one of the two sources shows its work — measurements, methods, numbers a stranger can re-check. The other asserts, attractively. The significance is not the claim itself; it is that the difference between those two kinds of source is visible, learnable, and takes about four minutes to practice.</p>
+        <p><strong>Who contributed:</strong> you ran the check. In the real Hive, a second participant would now independently try to break your judgment politely — two contributions, made separately, becoming one result.</p>
+        <p><strong>What remains uncertain:</strong> whether the claim holds in homes unlike the ones studied, and how large the effect really is. We don’t know yet. How refreshing.</p>
+      </details>
+      <details class="lvl">
+        <summary>03 · THE EVIDENCE — don’t take our word for it</summary>
+        <p><strong>Don’t take our word for it.</strong> The sources are the two you just compared: a home-tips blog post with no measurements and no citations, and a national energy agency’s measured study with stated methods. The method was the one you used: prefer the source whose numbers can be inspected over the source whose adjectives cannot.</p>
+        <p><strong>Dissent:</strong> if a reviewer had judged the other way, their position would be published alongside yours, not tidied away — there is a working example in the disagreement card further down this page. <strong>Provenance:</strong> this sample ran entirely in your browser, just now. Nothing was submitted anywhere.</p>
+      </details>
+      <p><a class="label-cta" href="waitlist.html"><strong>JOIN THE WAITLIST</strong><span>For real missions · free · invite-only</span></a></p>
+    </div>
+  </section>
+
+  <!-- WHAT COMES OUT -->
+  <section class="blk zone-out" id="what-comes-out">
+    <p class="mono">Output</p>
+    <h2>What comes out.</h2>
+    <p class="microcopy">Example artifacts, shown to illustrate the formats. These are not published results, and no counts are shown, because inventing them would be a poor start for an evidence project.</p>
+    <div class="grid">
+      <article class="card"><span class="tag">Example · Contribution</span><h3>A claim, with its evidence attached</h3><p>“Lowering a water heater’s set point saves energy in homes with long pipe runs.” Sources listed. Methods stated. Anyone can re-check it.</p></article>
+      <article class="card"><span class="tag">Example · Review</span><h3>Two people checked this.</h3><p>A surprisingly effective technology. Reviewers re-ran the numbers and challenged the weakest source before anything was published.</p></article>
+      <article class="card"><span class="tag">Example · Finding</span><h3>Published, with caveats</h3><p><span class="stamp">Reviewed</span></p><p>What we know, what we do not know, and the size of the gap between them — in the same box.</p></article>
+      <article class="card"><span class="sticker sticker-kept" aria-hidden="true">KEPT ON RECORD</span><span class="tag">Example · Disagreement</span><h3>Not settled.</h3><p>The claim under dispute: “Lowering a water heater’s set point saves meaningful energy.” Two reviewers read the same evidence and weighted it differently. Flip the switch.</p><button class="switch-btn" type="button" id="dis-switch" aria-pressed="false"><svg class="lot" id="dis-needles" width="110" height="52" viewBox="0 0 110 52" aria-hidden="true" focusable="false"><path d="M15 44 A40 40 0 0 1 95 44" fill="none" stroke="#1c1a15" stroke-width="2"/><g class="ls-na"><line x1="55" y1="44" x2="40" y2="14" stroke="#d63c1e" stroke-width="3" stroke-linecap="round"/></g><g class="ls-nb"><line x1="55" y1="44" x2="68" y2="13" stroke="#0b4ea2" stroke-width="3" stroke-linecap="round"/></g><circle cx="55" cy="44" r="4" fill="#1c1a15"/></svg><span class="sw-label" id="dis-switch-label">SHOWING: REVIEWER 1 · SEE REVIEWER 2 →</span></button><p id="dis-pos"><strong>Reviewer 1 — leans yes, with the size stated.</strong> The measured studies — several of them, different methods — agree the savings are real. They also agree the savings are modest, because water heating is a minority of most energy bills. True, and smaller than the brochures say.</p><p><span class="stamp red">Not settled</span></p><p>Consensus has left the building. Investigation continues. Both positions stay on the record, where they belong — and the switch is not a voting machine: flipping it deletes nothing.</p></article>
+    </div>
+  </section>
+
+  <!-- WHY PARTICIPATE -->
+  <section class="blk zone-why" id="why">
+    <p class="mono">Why participate</p>
+    <h2>Your existing habit, made useful.</h2>
+    <p><span class="stamp">BYO intelligence</span></p>
+    <p class="microcopy">Yours, your tools’, or a working arrangement between the two. All models welcome; all claims checked.</p>
+    <div class="grid">
+      <article class="card"><h3>Learn something properly.</h3><p>Go deeper than a single chat answer.</p></article>
+      <article class="card"><h3>Make your rabbit holes useful.</h3><p>Turn curiosity into something other people can inspect and build on.</p></article>
+      <article class="card"><h3>Get better at using AI.</h3><p>Practice questioning, sourcing, comparing, and checking rather than merely prompting.</p></article>
+      <article class="card"><h3>Leave something behind.</h3><p>Good contributions become part of a public body of reviewed work.</p></article>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="blk zone-how" id="how-it-works">
+    <p class="mono">How it works</p>
+    <h2>Choose. Contribute. Verify.</h2>
+    <div class="grid">
+      <article class="card"><span class="tag">Step 1</span><h3>Choose</h3><p>Pick a question small enough to finish.</p></article>
+      <article class="card"><span class="tag">Step 2</span><h3>Contribute</h3><p>Investigate it with your own tools. Show your evidence.</p></article>
+      <article class="card"><span class="tag">Step 3</span><h3>Verify</h3><p>Someone else tries to break it politely.</p></article>
+    </div>
+    <p>If it survives, it may become a finding. If it doesn’t, the disagreement is useful too.</p>
+    <p class="microcopy">Every result is published at three depths. Take the one you need; the others are there when you want them.</p>
+    <div class="grid depth-ladder">
+      <article class="card"><span class="tag">Level 01</span><h3>The Magic</h3><p>Ask something small. Get an answer that was actually checked. Plain, inviting, no machinery in your face.</p></article>
+      <article class="card"><span class="tag">Level 02</span><h3>The Discovery</h3><p>What was found, why it matters, who contributed, and what remains uncertain — stated in the same breath.</p></article>
+      <article class="card" id="evidence"><span class="tag">Level 03</span><h3>The Evidence</h3><p>Don’t take our word for it. Sources, methods, dissent, and provenance, attached to every finding.</p></article>
+    </div>
+    <figure class="lot-fig">
+      <svg class="lot" width="150" height="56" viewBox="0 0 150 56" aria-hidden="true" focusable="false"><rect x="52" y="14" width="46" height="28" rx="3" fill="#fffdf6" stroke="#1c1a15" stroke-width="1.5"/><text x="75" y="32" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700" fill="#1c1a15">CLAIM</text><path d="M8 6 h44 M8 6 v14 M30 6 v9" stroke="#5c564a" stroke-width="4" fill="none"/><g class="ls-jaw"><path d="M142 6 h-44 M142 6 v14 M120 6 v9" stroke="#5c564a" stroke-width="4" fill="none"/></g></svg>
+      <figcaption>The caliper: every claim gets measured against reality. Approximately.</figcaption>
+    </figure>
+    <figure class="lot-fig">
+      <svg class="lot" width="170" height="50" viewBox="0 0 170 50" aria-hidden="true" focusable="false"><line x1="6" y1="38" x2="164" y2="38" stroke="#1c1a15" stroke-width="3"/><circle cx="20" cy="44" r="4" fill="#5c564a"/><circle cx="60" cy="44" r="4" fill="#5c564a"/><circle cx="100" cy="44" r="4" fill="#5c564a"/><circle cx="140" cy="44" r="4" fill="#5c564a"/><g class="ls-belt"><rect x="62" y="8" width="46" height="26" rx="3" fill="#fffdf6" stroke="#1c1a15" stroke-width="1.5"/><text x="85" y="25" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" font-weight="700" fill="#1c1a15">FACT</text><circle class="ls-punch" cx="98" cy="14" r="5" fill="#d63c1e"/></g></svg>
+      <figcaption>The line a contribution travels: in as a claim, source sticker on, review punch, out as something checkable.</figcaption>
+    </figure>
+  </section>
+
+  <!-- JOURNAL — The Department of Useful Questions -->
+  <section class="blk zone-journal" id="journal">
+    <p class="mono">The Department of Useful Questions</p>
+    <h2>The Journal.</h2>
+    <div class="machine-wrap">
+      <svg class="lot" width="150" height="46" viewBox="0 0 150 46" aria-hidden="true" focusable="false"><g class="ls-roll"><circle cx="30" cy="16" r="10" fill="none" stroke="#1c1a15" stroke-width="3"/><line x1="30" y1="6" x2="30" y2="26" stroke="#1c1a15" stroke-width="2"/><line x1="20" y1="16" x2="40" y2="16" stroke="#1c1a15" stroke-width="2"/></g><g class="ls-roll"><circle cx="58" cy="16" r="10" fill="none" stroke="#1c1a15" stroke-width="3"/><line x1="58" y1="6" x2="58" y2="26" stroke="#1c1a15" stroke-width="2"/><line x1="48" y1="16" x2="68" y2="16" stroke="#1c1a15" stroke-width="2"/></g><g class="ls-feed"><rect x="72" y="7" width="66" height="18" fill="#fffdf6" stroke="#1c1a15" stroke-width="1.5"/><text x="105" y="20" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#0b4ea2">[ 1 ]</text></g></svg>
+      <span class="sticker sticker-source" aria-hidden="true">SOURCE?</span>
+      <span class="microcopy">The citation machine: every finding comes out with its sources attached — that strip is where the confidence is supposed to come from.</span>
+    </div>
+    <div class="grid">
+      <article class="card"><span class="tag">NOESIS</span><h3>Research, methods, findings, and disagreements.</h3><p>Formats: Finding · Method · Disagreement · Replication.</p><p><a href="journal/the-hive-is-not-a-metaphor.html">The Hive Is Not a Metaphor</a></p></article>
+      <article class="card"><span class="tag">OUTSIDE</span><h3>What humans are doing when nobody has converted it into a benchmark.</h3><p>Formats: Field Note · Object Lesson · Rabbit Hole · People Who Actually Know · Small Machines.</p><p><a href="journal/index.html">Browse the Journal</a></p></article>
+      <article class="card"><span class="tag">This week’s question</span><h3>What household “energy-saving tip” has the strongest evidence behind it?</h3><p>Suggest one, badly sourced, if you like. We will check it anyway.</p></article>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="blk zone-trust" id="trust">
+    <p class="mono">Trust</p>
+    <h2>The short version.</h2>
+    <div class="grid">
+      <article class="card"><h3>Free.</h3><p>Participation costs nothing. No paid AI upgrade is required.</p></article>
+      <article class="card"><span class="sticker sticker-nopw" aria-hidden="true">CONNECTS TO: NOTHING</span><h3>No passwords. No private chat imports.</h3><p>You bring your own tools and your own judgment. Nothing connects to your accounts automatically — that machinery does not exist yet, and this page will not pretend otherwise.</p></article>
+      <article class="card"><h3>Adults, by invite, while we test it.</h3><p>The alpha is small on purpose. Small is how the checking stays real.</p></article>
+      <article class="card"><h3>Disagreement stays on the record.</h3><p>Unresolved disputes are published, not tidied away.</p></article>
+    </div>
+    <p class="microcopy">This section is here because “trust us” is not a privacy policy. The actual one is <a href="privacy.html">here</a>.</p>
+  </section>
+</main>
+<footer>
+  <p>Twilight Hive is a working project name.<br>
+  Built on Earth, where evidence remains inconveniently important.</p>
+  <p class="insp">Apparatus inspected: <span id="insp-n">0</span> of 6 stations. <span class="stamp" id="insp-done">All six — noted</span></p>
+  <p class="rotor" id="rotor-line">Several assumptions were harmed in the making of this website.</p>
+  <p><a href="accessibility.html">Accessibility</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="waitlist.html">Join Free</a></p>
+  <p class="mono">Preview build — Experiment C: The Intelligent Choreography. Not yet the live homepage.</p>
+</footer>
+<script>
+console.log("You opened the console. We respect the methodology.");
+(function(){
+  var lines=[
+    "No bees were assigned managerial responsibilities.",
+    "Several assumptions were harmed in the making of this website.",
+    "You have reached the structural bottom of the website. Congratulations on the methodology.",
+    "Legal requested fewer jokes below this line."
+  ];
+  var day=Math.floor(Date.now()/86400000);
+  var el=document.getElementById("rotor-line");
+  if(el){el.textContent=lines[day%lines.length];}
+  var form=document.getElementById("sample-form");
+  var result=document.getElementById("sample-result");
+  var verdict=document.getElementById("sample-verdict");
+  var verdictClaim=document.getElementById("verdict-claim");
+  var rulerRead=document.getElementById("ruler-read");
+  var lastHeight=0;
+  function measurePage(){if(!rulerRead){return;}var h=document.documentElement.scrollHeight;if(h===lastHeight){return;}lastHeight=h;rulerRead.textContent="PAGE HEIGHT, PER THE RULER: "+h.toLocaleString("en-US")+" PX. IT RE-MEASURES AS THE PAGE CHANGES.";}
+  measurePage();
+  window.addEventListener("resize",measurePage);
+  window.addEventListener("load",measurePage);
+  document.querySelectorAll("details.lvl").forEach(function(d){d.addEventListener("toggle",measurePage);});
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var claim=form.querySelector('input[name="claim"]:checked');
+    var source=form.querySelector('input[name="source"]:checked');
+    result.classList.remove("stamped");
+    result.classList.remove("converge");
+    if(claim){verdictClaim.textContent="CLAIM UNDER INSPECTION — "+claim.closest("label").textContent.replace(/\s+/g," ").trim();}
+    if(!claim||!source){
+      verdict.innerHTML="<strong>One piece is missing.</strong> Pick a claim and a source — both halves are the job. Nothing was submitted anywhere; this sample is local.";
+      result.classList.add("incomplete");
+      result.style.display="block";measurePage();result.scrollIntoView({block:"nearest"});return;
+    }
+    result.classList.remove("incomplete");
+    if(source.value==="study"){
+      verdict.innerHTML="<strong>That was the basic unit.</strong> A bounded question. Evidence. A judgment someone else can inspect. You picked the source with methods and numbers over the one with adjectives — that is most of the skill.";
+    }else{
+      verdict.innerHTML="<strong>That was the basic unit</strong> — and you just found its weakest joint. The blog post asserts; the agency study shows its work. In the real Hive, a reviewer would catch exactly this, in writing, before anything published. That is the system working, not you failing.";
+    }
+    result.style.display="block";
+    void result.offsetWidth;
+    result.classList.add("stamped");
+    result.classList.add("converge");
+    measurePage();
+    result.scrollIntoView({block:"nearest"});
+  });
+  var disBtn=document.getElementById("dis-switch");
+  var disPos=document.getElementById("dis-pos");
+  var disSvg=document.getElementById("dis-needles");
+  var disLab=document.getElementById("dis-switch-label");
+  var showingB=false;
+  var posA="<strong>Reviewer 1 — leans yes, with the size stated.</strong> The measured studies — several of them, different methods — agree the savings are real. They also agree the savings are modest, because water heating is a minority of most energy bills. True, and smaller than the brochures say.";
+  var posB="<strong>Reviewer 2 — leans no, as advertised, on narrower ground.</strong> The objection stands on one condition — short pipe runs, low standby loss — where the measured effect nearly vanishes, and on fewer measurements than Reviewer 1 is standing on. It fences the claim; it does not overturn the studies. The unqualified version does not survive. The qualified one does.";
+  if(disBtn){
+    disBtn.addEventListener("click",function(){
+      showingB=!showingB;
+      disPos.innerHTML=showingB?posB:posA;
+      disSvg.classList.toggle("show-b",showingB);
+      disSvg.classList.toggle("show-a",!showingB);
+      disBtn.setAttribute("aria-pressed",showingB?"true":"false");
+      disLab.textContent=showingB?"SHOWING: REVIEWER 2 · SEE REVIEWER 1 →":"SHOWING: REVIEWER 1 · SEE REVIEWER 2 →";
+    });
+  }
+  var stations=["sample-mission","what-comes-out","why","how-it-works","journal","trust"];
+  var seen={};
+  var inspN=document.getElementById("insp-n");
+  var inspDone=document.getElementById("insp-done");
+  function bump(){var n=Object.keys(seen).length;if(inspN){inspN.textContent=n;}if(n>=stations.length&&inspDone){inspDone.style.display="inline-block";}}
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){seen[en.target.id]=1;io.unobserve(en.target);bump();}});
+    },{threshold:.3});
+    stations.forEach(function(id){var s=document.getElementById(id);if(s){io.observe(s);}});
+  }
+  /* ——— Hold that thought: visible motion control (Aria ruling; WCAG 2.2.2) ———
+     Pauses decorative animation page-wide, remembers the choice, and starts
+     held for visitors who ask their system for reduced motion. */
+  var holdBtn=document.getElementById("hold-btn");
+  function setMotion(held){
+    document.body.classList.toggle("motion-held",held);
+    if(holdBtn){
+      holdBtn.setAttribute("aria-pressed",held?"true":"false");
+      holdBtn.textContent=held?"▶ Release that thought.":"Ⅱ Hold that thought.";
+    }
+    try{localStorage.setItem("hive-motion",held?"held":"free");}catch(e){}
+  }
+  if(holdBtn){
+    var stored=null;
+    try{stored=localStorage.getItem("hive-motion");}catch(e){}
+    var prefersReduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(stored==="held"||(stored===null&&prefersReduced)){setMotion(true);}
+    holdBtn.addEventListener("click",function(){
+      setMotion(!document.body.classList.contains("motion-held"));
+    });
+  }
+})();
+</script>
+</body>
+</html>
