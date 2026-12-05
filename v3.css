@@ -1,0 +1,227 @@
+/* Twilight Hive — Campaign v3 skin: The Experimental Supply Cabinet.
+   Extracted from the v3 homepage so every page of the multi-page build
+   shares one design system (design/CREATIVE-EDITORIAL-UX-SYSTEM.md).
+   Load AFTER style.css: palette and materials here override the dark base. */
+/* ——— Campaign v1 page-local skin: The Experimental Supply Cabinet ———
+   The live style.css is a dark theme. This preview re-skins to the paper/lab
+   system from design/CREATIVE-EDITORIAL-UX-SYSTEM.md. Structure, focus and
+   accessibility behaviour are inherited; palette and materials are local. */
+:root{
+  color-scheme:light;
+  --paper:#f6f0e2; --paper2:#efe7d3; --ink:#1c1a15; --muted:#5c564a;
+  --blue:#0b4ea2; --verm:#d63c1e; --cad:#e9a820; --lab:#1e7a4f; --lilac:#8f8a9c;
+  --card:#fffdf6; --line:#cbbfa3;
+}
+body{background:var(--paper);color:var(--ink);
+  background-image:radial-gradient(rgba(28,26,21,.05) 1px,transparent 1px);
+  background-size:22px 22px;font-size:17px}
+header{background:rgba(255,253,246,.92);border:1px solid var(--line);box-shadow:0 6px 18px rgba(28,26,21,.10)}
+.brand{color:var(--ink)}
+nav a{color:var(--muted)}
+nav a:hover{color:var(--ink);background:rgba(11,78,162,.08)}
+nav a.cta{background:var(--verm);color:#fff;font-weight:700}
+nav a.cta:hover{background:#b93215;color:#fff}
+a{color:var(--blue)}
+::selection{background:rgba(233,168,32,.4)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero-v2{padding:56px 0 30px;max-width:1080px}
+.hero-v2 h1{font-size:clamp(2.6rem,7.2vw,5.2rem);line-height:.98;letter-spacing:-.01em;margin:.35em 0 .3em;
+  color:var(--ink);text-shadow:0 2px 0 rgba(214,60,30,.55),0 5px 0 rgba(11,78,162,.28)}
+.hero-v2 .lede{font-size:1.28rem;max-width:34em}
+.plainline{border-left:4px solid var(--cad);padding:.4em 0 .4em 1em;max-width:40em;color:var(--ink)}
+.label-cta{display:inline-block;background:var(--card);border:2px solid var(--ink);color:var(--ink);
+  padding:14px 20px;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.2deg)}
+.label-cta strong{display:block;font-size:1.25rem;letter-spacing:.06em}
+.label-cta span{font-size:.85rem;color:var(--muted)}
+.label-cta:hover{transform:rotate(0deg) translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.btn-quiet{display:inline-block;margin-left:14px;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none}
+.microcopy{color:var(--muted);font-size:.92rem;margin-top:14px}
+figure.hero-fig{margin:34px 0 0;border:1px solid var(--line);background:var(--card);padding:10px;box-shadow:0 10px 30px rgba(28,26,21,.12)}
+figure.hero-fig img{width:100%;height:auto;display:block}
+figure.hero-fig figcaption{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;color:var(--muted);padding:10px 4px 2px}
+/* ——— Hero apparatus hotspots: the objects are links ———
+   Micro-mechanical only: a die-cut label stamps in a few px, an inset ring
+   in the object palette. The composition itself never moves. */
+.hero-stage{position:relative}
+.hotspot{position:absolute;display:block;border-radius:14px;text-decoration:none}
+.hotspot .hot-label{position:absolute;left:50%;bottom:8px;transform:translate(-50%,4px) rotate(-1.5deg);
+  background:var(--card);border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);color:var(--ink);
+  font-family:ui-monospace,Menlo,monospace;font-size:.68rem;font-weight:700;letter-spacing:.07em;
+  padding:3px 8px;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .12s ease,transform .12s ease}
+.hotspot:hover,.hotspot:focus-visible{background:rgba(233,168,32,.08);
+  box-shadow:inset 0 0 0 2px var(--blue),inset 0 0 0 5px rgba(246,240,226,.35)}
+.hotspot:focus-visible{outline:3px solid var(--verm);outline-offset:-1px}
+.hotspot:hover .hot-label,.hotspot:focus-visible .hot-label{opacity:1;transform:translate(-50%,0) rotate(-1.5deg)}
+.hotspot.lab-above .hot-label{bottom:auto;top:0;transform:translate(-50%,-112%) rotate(-1.5deg)}
+.hotspot.lab-above:hover .hot-label,.hotspot.lab-above:focus-visible .hot-label{transform:translate(-50%,-100%) rotate(-1.5deg)}
+.hotspot.edge-r .hot-label{left:auto;right:2px;transform:translate(0,4px) rotate(-1.5deg)}
+.hotspot.edge-r:hover .hot-label,.hotspot.edge-r:focus-visible .hot-label{transform:translate(0,0) rotate(-1.5deg)}
+section.blk{padding:44px 0;border-top:2px solid var(--ink);margin-top:44px}
+section.blk h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin:.2em 0 .5em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);padding:18px;box-shadow:0 3px 0 rgba(28,26,21,.12)}
+.card h3{margin:.3em 0 .4em}
+.card .tag{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.1em;color:var(--verm);text-transform:uppercase}
+.stamp{display:inline-block;border:2px solid var(--lab);color:var(--lab);font-weight:800;letter-spacing:.08em;
+  padding:2px 10px;transform:rotate(-3deg);border-radius:3px;text-transform:uppercase;font-size:.8rem}
+.stamp.red{border-color:var(--verm);color:var(--verm)}
+fieldset{border:1px solid var(--line);background:var(--card);padding:18px;margin:16px 0}
+legend{font-weight:700;padding:0 8px}
+.claim{display:block;border:1px solid var(--line);padding:12px 14px;margin:10px 0;cursor:pointer;background:var(--paper)}
+.claim:hover{border-color:var(--ink)}
+.claim input{margin-right:10px}
+button.do{font:inherit;font-weight:700;background:var(--blue);color:#fff;border:0;padding:12px 22px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+button.do:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+#sample-result{display:none;margin-top:18px;border:2px dashed var(--lab);background:#f2f8f1;padding:18px}
+footer{border-top:2px solid var(--ink);color:var(--muted)}
+.rotor{font-style:italic}
+/* ——— V2 direction (Miles, Dec 4): variation · color · light · Lotties · wallpaper · stickers ———
+   Each section is a materially distinct zone so grouping reads at a glance.
+   Full-bleed via the 100vmax shadow trick, clipped so nothing scrolls sideways. */
+section.blk{position:relative;border-top:none;margin-top:56px;padding:48px 18px;border-radius:4px;
+  box-shadow:0 0 0 100vmax var(--zone,#efe7d3);clip-path:inset(-4px -100vmax)}
+section.blk::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;
+  background:radial-gradient(circle at 5px 5px,transparent 4px,var(--paper) 4.5px);background-size:16px 10px;opacity:.55;pointer-events:none}
+.zone-sample{--zone:#e8eff7;background-color:#e8eff7;
+  background-image:linear-gradient(rgba(11,78,162,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(11,78,162,.10) 1px,transparent 1px);
+  background-size:24px 24px}                       /* graph paper — the laboratory bench */
+.zone-out{--zone:#f7e8c8;background-color:#f7e8c8}  /* cadmium card stock */
+.zone-why{--zone:#f3d9cf;background-color:#f3d9cf}  /* warm silicone blush */
+.zone-how{--zone:#dcefe2;background-color:#dcefe2}  /* laboratory green wash */
+.zone-journal{--zone:#f6f0e2;background-color:#f6f0e2;
+  background-image:linear-gradient(rgba(246,240,226,.93),rgba(246,240,226,.93)),url("assets/hero-supply-cabinet.webp");
+  background-size:auto,cover;background-position:center}  /* the still life as the room, text on top */
+.zone-trust{--zone:#e3e0ea;background-color:#e3e0ea} /* lilac-gray, the quiet room */
+.zone-journal .card,.zone-trust .card{background:rgba(255,253,246,.96)}
+figure.hero-fig{position:relative}
+/* ——— Hero light & color treatment: the photograph stays; the light moves ——— */
+figure.hero-fig img{filter:saturate(1.28) contrast(1.06) brightness(1.01)}
+.hero-stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,246,214,.20) 0%,rgba(255,246,214,0) 34%,rgba(20,16,8,0) 62%,rgba(20,16,8,.24) 100%)}
+.hero-stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  box-shadow:inset 0 0 90px rgba(20,16,8,.28),inset 0 -34px 54px rgba(20,16,8,.18)}
+.hotspot{z-index:2}
+/* ——— Lottie-style micro-mechanical pieces (inline SVG + CSS) ——— */
+.lot{display:inline-block;vertical-align:middle}
+.lot-fig{display:flex;align-items:center;gap:14px;margin:18px 0}
+.lot-fig figcaption{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--muted);max-width:26em}
+@keyframes ls-stamp{0%,55%,100%{transform:translateY(0)}70%{transform:translateY(7px) scaleY(.94)}82%{transform:translateY(0)}}
+@keyframes ls-roll{to{transform:rotate(360deg)}}
+@keyframes ls-feed{0%,20%{transform:translateX(-14px)}60%,100%{transform:translateX(0)}}
+@keyframes ls-jaw{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
+@keyframes ls-needle-a{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(3deg)}}
+@keyframes ls-needle-b{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-2deg)}}
+@keyframes ls-belt{0%{transform:translateX(-46px);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateX(46px);opacity:0}}
+@keyframes ls-punch{0%,38%{opacity:0;transform:scale(.4)}48%,100%{opacity:1;transform:scale(1)}}
+.ls-stamp{animation:ls-stamp 3.4s ease-in-out infinite;transform-box:fill-box}
+.ls-roll{animation:ls-roll 5s linear infinite;transform-box:fill-box;transform-origin:center}
+.ls-feed{animation:ls-feed 5s ease-in-out infinite}
+.ls-jaw{animation:ls-jaw 4.2s ease-in-out infinite}
+.ls-na{animation:ls-needle-a 4.6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+.ls-nb{animation:ls-needle-b 4.6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+.ls-belt{animation:ls-belt 6s ease-in-out infinite}
+.ls-punch{animation:ls-punch 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+/* ——— Die-cut stickers: relevant or absent. Slow rhythmic rock, staggered ——— */
+.card{position:relative}
+.sticker{position:absolute;z-index:3;display:inline-block;background:#fff;color:var(--ink);
+  border:2px solid #fff;outline:1.5px solid rgba(28,26,21,.55);border-radius:8px;
+  font-family:ui-monospace,Menlo,monospace;font-size:.68rem;font-weight:700;letter-spacing:.07em;
+  padding:5px 10px;box-shadow:0 3px 8px rgba(28,26,21,.30);white-space:nowrap;
+  animation:stk-rock 7s ease-in-out infinite}
+.sticker:hover{animation-play-state:paused;transform:rotate(0deg) translateY(-2px) scale(1.04);
+  box-shadow:0 8px 16px rgba(28,26,21,.34)}
+@keyframes stk-rock{0%,100%{transform:rotate(var(--rot,-2deg)) translateY(0);
+  box-shadow:0 3px 8px rgba(28,26,21,.30)}50%{transform:rotate(calc(var(--rot,-2deg) + 1.4deg)) translateY(-1.5px);
+  box-shadow:0 5px 11px rgba(28,26,21,.36)}}
+.sticker-hero{top:-14px;right:18px;--rot:2.5deg;animation-delay:.4s}
+.sticker-verdict{top:-13px;right:16px;--rot:-2.5deg;color:var(--lab)}
+.sticker-source{position:relative;top:auto;right:auto;--rot:1.8deg;animation-delay:1.6s;margin-left:10px}
+.sticker-kept{top:-12px;right:12px;--rot:2deg;animation-delay:2.7s;color:var(--verm)}
+.sticker-nopw{top:-12px;right:12px;--rot:-1.6deg;animation-delay:3.5s;color:var(--blue)}
+#sample-result{position:relative}
+.machine-wrap{display:flex;align-items:center;flex-wrap:wrap}
+/* ——— Genius pass: mechanisms that do real work ———
+   The stamp stamps only when there is a verdict to stamp (JS adds .stamped).
+   The disagreement needles rest in the selected reviewer's position once flipped. */
+#sample-result .ls-stamp{animation:none}
+#sample-result.stamped .ls-stamp{animation:ls-stamp .9s ease-out 1}
+#dis-needles.show-a .ls-na{animation:none;transform:rotate(7deg)}
+#dis-needles.show-a .ls-nb{animation:none;transform:rotate(16deg);opacity:.4}
+#dis-needles.show-b .ls-na{animation:none;transform:rotate(-16deg);opacity:.4}
+#dis-needles.show-b .ls-nb{animation:none;transform:rotate(-7deg)}
+.switch-btn{display:flex;align-items:center;gap:12px;background:var(--paper);border:1.5px solid var(--ink);
+  box-shadow:2px 2px 0 var(--ink);padding:8px 12px;cursor:pointer;font:inherit;margin:6px 0 10px;text-align:left}
+.switch-btn:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.switch-btn:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+.switch-btn .sw-label{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;font-weight:700;letter-spacing:.07em}
+.insp{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+#insp-done{display:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .label-cta,.stamp{transform:none}
+}
+/* ——— V3 · Experiment C: The Intelligent Choreography (Aria's conferral rulings, Dec 4, 2026) ———
+   Governing principle: the Hive appears alive because intelligence is at work,
+   not because somebody installed animations. Motion is semantic:
+   synchrony = collaboration · sequence = delegation/discovery ·
+   convergence = independent pieces becoming a collective result ·
+   asynchrony = parallel investigation · stillness = completion/confidence.
+   Default state: the page breathes quietly. Bursts happen at meaningful moments. */
+/* Quiet breathing: ambient loops slowed to a resting register */
+.hero-stage::before{animation:c-breathe 11s ease-in-out infinite}
+@keyframes c-breathe{0%,100%{opacity:.8}50%{opacity:1}}
+.ls-roll{animation-duration:9s}
+.ls-feed{animation-duration:9s}
+.ls-jaw{animation-duration:6.4s}
+.ls-belt{animation-duration:10s}
+.ls-punch{animation-duration:10s}
+/* Asynchrony = parallel investigation: the disagreement needles keep different clocks */
+.ls-na{animation-duration:4.6s}
+.ls-nb{animation-duration:5.9s;animation-delay:-2.2s}
+/* Stillness = completion: inside a produced verdict, nothing idly loops */
+#sample-result .sticker{animation:none}
+/* Convergence burst: when a verdict is produced, the pieces arrive together —
+   one timing, one easing, no stagger. Synchrony here means consensus. */
+@keyframes c-converge{0%{opacity:0;transform:translateY(12px) scale(.97)}60%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
+#sample-result.converge>*{animation:c-converge .7s cubic-bezier(.2,.7,.25,1) both}
+/* An incomplete check has a verdict-shaped hole, not a discovery: levels 02–03 wait for a real verdict */
+#sample-result.incomplete details.lvl{display:none}
+/* ——— Hold that thought: the visible motion control ——— */
+.hold-btn{font-family:ui-monospace,Menlo,monospace;font-size:.74rem;font-weight:700;letter-spacing:.07em;
+  background:var(--card);color:var(--ink);border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);
+  padding:7px 12px;cursor:pointer;white-space:nowrap}
+.hold-btn:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.hold-btn:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+body.motion-held *,body.motion-held *::before,body.motion-held *::after{animation-play-state:paused!important}
+/* ——— Three levels of depth: Magic → Discovery → Evidence ——— */
+.lvl-tag{font-family:ui-monospace,Menlo,monospace;font-size:.74rem;font-weight:700;letter-spacing:.12em;color:var(--verm);margin:1.1em 0 .3em}
+.lvl-tag:first-child{margin-top:0}
+details.lvl{border:1px solid var(--line);background:var(--card);padding:10px 16px;margin:12px 0}
+details.lvl summary{cursor:pointer;font-family:ui-monospace,Menlo,monospace;font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--ink)}
+details.lvl summary:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+details.lvl p{margin:.6em 0}
+.depth-ladder .card h3{margin-top:.1em}
+
+/* ——— Multi-page build (Dec 4, 2026): subpage heads, teasers, sponsor blocks ———
+   The homepage is the hub; the full content lives on dedicated pages.
+   Every page carries the same labeled Sponsor sections as the Journal. */
+.page-head{padding:52px 0 6px;max-width:1080px}
+.page-head h1{font-size:clamp(2.2rem,5.6vw,3.9rem);line-height:1.02;letter-spacing:-.01em;margin:.3em 0 .35em;color:var(--ink);
+  text-shadow:0 2px 0 rgba(214,60,30,.45),0 4px 0 rgba(11,78,162,.22)}
+.page-head .lede{font-size:1.22rem;max-width:36em}
+.go-link{display:inline-block;margin-top:10px;font-family:ui-monospace,Menlo,monospace;font-size:.82rem;font-weight:700;
+  letter-spacing:.07em;color:var(--blue);text-decoration:none;border-bottom:2px solid var(--cad);padding-bottom:2px}
+.go-link:hover{color:var(--ink);border-bottom-color:var(--verm)}
+.go-link:focus-visible{outline:3px solid var(--verm);outline-offset:3px}
+.teaser-note{max-width:44em}
+.sponsor{margin:44px 0 0;border:1px dashed var(--line);background:rgba(255,253,246,.55);padding:16px 12px 12px}
+.sponsor-label{font-family:ui-monospace,Menlo,monospace;font-size:.74rem;font-weight:700;letter-spacing:.12em;
+  color:var(--muted);text-align:center;margin:0 0 6px}
+.sponsor-row{display:flex;justify-content:center;padding:6px 0 2px}
+.sponsor-native{max-width:728px;width:100%}
+.sponsor-note{font-size:.85rem;color:var(--muted);text-align:center;margin:8px 0 2px}
+main>section.blk:first-of-type{margin-top:36px}
+.crumb{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.crumb a{color:var(--blue)}
