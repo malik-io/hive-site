@@ -87,3 +87,11 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,transp
 footer a{padding:6px 4px}
 @media (prefers-reduced-motion: reduce){.skip-link{transition:none}}
 @media print{html.js .reveal{opacity:1!important;transform:none!important}header{position:static}}
+
+/* Pulse — live metrics surface (added 2026-12-04) */
+.pulse-num{font-size:2.3rem;font-weight:800;line-height:1.1;color:var(--accent);margin:0 0 4px}
+.pulse-grid article h3{margin-top:0}
+table.pulse-table{width:100%;border-collapse:collapse;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 55%),var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+table.pulse-table th,table.pulse-table td{padding:10px 16px;border-bottom:1px solid rgba(118,127,154,.35);text-align:left;color:var(--muted)}
+table.pulse-table tr:last-child th,table.pulse-table tr:last-child td{border-bottom:none}
+table.pulse-table td{color:var(--ink);font-weight:700;text-align:right;white-space:nowrap}
