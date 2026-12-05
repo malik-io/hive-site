@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>i18n fixture — pseudolocale &amp; RTL layout test | Twilight Hive</title><link rel="stylesheet" href="style.css"><style>
+.fixture{max-width:720px;margin:auto;padding:clamp(16px,4vw,44px)}
+.fixture .card{border:1px solid var(--line,#ccc);border-radius:12px;padding:20px;margin:16px 0;background:var(--paper,#fff)}
+[dir="rtl"] .fixture .card{text-align:right}
+</style></head><body><a class="skip-link" href="#main">Skip to main content</a>
+<main id="main" class="fixture">
+<h1 data-i18n="hero.title">What could we discover together?</h1>
+<p id="i18n-fixture-note">Source mode: original English strings.</p>
+<div class="card"><p><strong data-i18n="site.name">Twilight Hive</strong></p>
+<p data-i18n="collage.heading">Little objects, big questions</p>
+<p data-i18n="collage.note">A tactile preview — the full living collage is a labelled design study, not a live feature.</p>
+<p><a href="./" data-i18n="nav.waitlist">Join the waitlist</a> · <a href="collage-preview.html">Living collage preview</a></p></div>
+<p>Fixture modes (layout testing only, not language support):
+<a href="i18n-fixture.html?locale=en">en (source)</a> ·
+<a href="i18n-fixture.html?locale=en-XA">en-XA pseudolocale</a> ·
+<a href="i18n-fixture.html?locale=ar-XA-fixture">RTL layout fixture</a></p>
+<p>With JavaScript off, this page shows the original English source text unchanged.</p>
+</main>
+<script src="assets/js/i18n.js" defer></script>
+</body></html>
