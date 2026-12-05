@@ -95,3 +95,6 @@ table.pulse-table{width:100%;border-collapse:collapse;background:linear-gradient
 table.pulse-table th,table.pulse-table td{padding:10px 16px;border-bottom:1px solid rgba(118,127,154,.35);text-align:left;color:var(--muted)}
 table.pulse-table tr:last-child th,table.pulse-table tr:last-child td{border-bottom:none}
 table.pulse-table td{color:var(--ink);font-weight:700;text-align:right;white-space:nowrap}
+
+/* Invitation UX: readable, responsive, no extra scripts */
+.invitation-values{margin:28px 0 8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.invitation-values article{padding:18px;border-color:rgba(183,166,255,.5);background:linear-gradient(135deg,rgba(183,166,255,.07),rgba(255,210,118,.04)),var(--paper)}.invitation-values h3{color:var(--accent);font-size:1.12rem;margin:0 0 8px}.invitation-values p{font-size:.94rem;line-height:1.5;margin:0}.hero .cta{margin:4px 6px 4px 0}.hero .cta:focus-visible{outline-offset:4px}
