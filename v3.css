@@ -267,20 +267,25 @@ table.pulse-table td{color:var(--ink)}
    One slim bar: brand + Hold on the first row, a single scrollable nav row
    under it. The header takes ~100px, not ~300px, of the first viewport. */
 @media (max-width:680px){
-  header{top:6px;margin-top:6px;padding:10px 12px;gap:8px;border-radius:12px}
+  header{top:6px;margin-top:6px;padding:7px 12px;gap:6px;border-radius:12px}
   header,main,footer{padding-left:14px;padding-right:14px}
-  main{padding-top:14px}
+  main{padding-top:8px}
   footer{padding-top:18px;padding-bottom:18px}
   .brand{font-size:.84rem;letter-spacing:.08em}
   nav{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:2px;padding-bottom:2px}
-  nav a{padding:5px 9px;font-size:.86rem;white-space:nowrap}
+  nav a{padding:4px 9px;font-size:.86rem;white-space:nowrap}
   .hold-btn{margin-left:auto;padding:5px 9px;font-size:.66rem;box-shadow:1.5px 1.5px 0 var(--ink)}
-  .hero-v2{padding:18px 0 14px}
-  .hero-v2 h1{margin:.25em 0 .25em}
-  .hero-v2 .lede{font-size:1.14rem}
-  .hero-v2 .cta-row{margin-top:14px}
-  .hero-v2 .signature{margin-top:12px}
-  figure.hero-fig{margin-top:20px}
+  .hero-v2{padding:8px 0 14px}
+  .hero-v2 .mono{margin:0 0 4px}
+  .hero-v2 h1{margin:.16em 0 .2em}
+  .hero-v2 .lede{font-size:1.14rem;margin:.3em 0 .45em}
+  .hero-v2 .supporting{margin-top:.3em}
+  .hero-v2 .microcopy{margin-top:8px;margin-bottom:.4em}
+  .hero-v2 .cta-row{margin-top:10px;margin-bottom:.3em}
+  .hero-v2 .label-cta{padding:11px 18px}
+  .hero-v2 .btn-quiet{padding:10px 14px}
+  .hero-v2 .signature{margin-top:8px;margin-bottom:.3em}
+  figure.hero-fig{margin-top:10px}
   .page-head{padding:26px 0 4px}
   section{padding:26px 0}
 }
