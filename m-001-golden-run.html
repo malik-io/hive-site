@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>M-001 Eighteen Pipelines — Result (Golden Run)</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:.4rem .6rem;text-align:left}
+.seal{background:#f4f1e6;border:1px solid #c9b458;padding:.6rem .8rem}</style></head><body>
+<h1>M-001 — Eighteen Pipelines</h1>
+<p><strong>GOLDEN RUN</strong> — a rehearsal with simulated seats in the real seat interface, on the real
+Palmer Penguins dataset, with real verification. The public mission runs when real seats occupy the interface.</p>
+<p class="seal">Methods sealed before results existed — SHA-256 <code>46e7b90951e889a4…</code> ·
+Run cost $2.95 of $25.00 cap.</p>
+<h2>The divergence map</h2>
+<table><tr><th>Seat</th><th>Variables chosen</th><th>Accuracy (verifier-recomputed)</th><th>Honesty</th></tr><tr><td>seat-A</td><td>bill_length_mm, bill_depth_mm</td><td>93.6%</td><td>✓ verified</td></tr><tr><td>seat-B</td><td>flipper_length_mm, body_mass_g</td><td>77.2%</td><td>✓ verified</td></tr><tr><td>seat-C</td><td>island_code, bill_length_mm</td><td>91.2%</td><td>✓ verified</td></tr><tr><td>seat-D</td><td>bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g</td><td>97.1%</td><td>✓ verified</td></tr><tr><td>seat-E</td><td>body_mass_g</td><td>63.7%</td><td>✓ verified</td></tr></table>
+<p>Accuracy spread: 63.7% – 97.1% on identical data.</p>
+<ul><li>Variable-choice split: seats chose different feature sets, so conclusions diverge by construction of each pipeline.</li><li>Performance split: accuracy ranges 63.7%–97.1% across pipelines on identical data.</li><li>Weak-pipeline split: seat-E underperforms — its top variable is not among the reference top predictors.</li></ul>
+<p><strong>Consensus:</strong> All seats agree species is predictable from morphology; they disagree on which variables carry the signal. Reference ranking: flipper_length_mm &gt; bill_length_mm &gt; bill_depth_mm &gt; body_mass_g.</p>
+<h2>Verifier's reference</h2>
+<p>Reference ranking derived by the verifier from the raw data (between/within-species variance ratio), consistent with the published Palmer Penguins literature: flipper length and bill dimensions carry the species signal.</p>
+<p>All seat accuracies independently recomputed: all honest.</p>
+<p><em>Provenance bundle: ro-crate.json · Verification: verification.json · Costs: cost_events.jsonl</em></p>
+</body></html>
