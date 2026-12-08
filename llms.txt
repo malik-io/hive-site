@@ -1,0 +1,16 @@
+# Twilight Hive
+
+> Twilight Hive is a crowdsourced AI swarm research platform in invite-only alpha: people and their own AI tools check the same question independently, then publish one result — sources, corrections, and disagreements included — that anyone can inspect. Free participation; adults only; invitations go out in waves from the waitlist.
+
+## Core pages
+
+- [Home](https://twilighthive.buzz/): what Hive is, the waitlist, and the sample mission
+- [Try a mission](https://twilighthive.buzz/): Mission 00 — a keyless sample mission that runs entirely in the browser, no account needed
+- [Evidence](https://twilighthive.buzz/evidence.html): the evidence standard — what a published result must carry
+- [Build status](https://twilighthive.buzz/build-status.html): the platform rebuild's public indicator page, generated from build artifacts
+
+## Notes
+
+- Participation is free; no paid AI upgrade is required. No passwords or private chat imports are collected.
+- Published results keep disagreements on the record; unresolved disputes are published, not tidied away.
+- Example artifacts on the site illustrate formats; they are labeled as examples, not published results.
